@@ -1,0 +1,510 @@
+<cursor_untrusted_data_1337 source="ReadCanvas">
+
+Canvas "First Words: Phrase Cards" (https://cursor.com/canvas/store-c1121dd3-4fac-400d-95cd-dee568722052/c8fa0d82-b6f8-4a20-8043-6c057a693fb8):
+
+import { Page, useState, useMemo, useRef, useEffect, useGrokTheme } from "grok/canvas";
+import type { CSSProperties, ReactNode, PointerEvent as RPointerEvent } from "grok/canvas";
+
+type Top = "critical" | "happy";
+type Card = { id: string; top: Top; group: string; label: string; phrase: string; sound: string; note: string; icon: string; pinned?: boolean; placeholder?: boolean; extra?: string[] };
+
+const T911 = "This button should use the device's built-in emergency calling, and it needs a two-tap confirmation so it is not pressed by accident.";
+
+const GROUPS: { key: string; name: string; top: Top; light: string; dark: string }[] = [
+  { key: "pinned", name: "Most Important", top: "critical", light: "#FFD6D6", dark: "#5A1414" },
+  { key: "urgent", name: "Other Urgent Medical & Safety", top: "critical", light: "#FFE3E3", dark: "#4A1A1A" },
+  { key: "play", name: "Fun & Play", top: "happy", light: "#FFF1A8", dark: "#4F4510" },
+  { key: "outings", name: "Outings", top: "happy", light: "#CDEFC8", dark: "#1D4424" },
+  { key: "social", name: "Social", top: "happy", light: "#FFE0B5", dark: "#54340F" },
+  { key: "friends", name: "Friends List", top: "happy", light: "#D9CCFF", dark: "#33265E" },
+  { key: "routine", name: "Daily Routine & Comfort", top: "happy", light: "#C9E4FF", dark: "#15385C" },
+  { key: "choices", name: "Choices", top: "happy", light: "#FFD3EA", dark: "#55223C" },
+];
+
+function c(group: string, icon: string, label: string, phrase: string, sound: string, note: string, opts?: { pinned?: boolean; placeholder?: boolean; extra?: string[] }): Card {
+  const top: Top = group === "pinned" || group === "urgent" ? "critical" : "happy";
+  return { id: group + "-" + icon + "-" + label.replace(/\W+/g, "").toLowerCase(), top, group, label, phrase, sound, note, icon, ...(opts || {}) };
+}
+
+const CARDS: Card[] = [
+  // Pinned, in the exact order requested
+  c("pinned", "pill", "Medication", "I need medication.", "med", "Keep this at the top. Teach it at medicine time, with the real bottle or a photo. An adult always checks and gives the medicine.", { pinned: true }),
+  c("pinned", "toilet", "Bathroom", "I need the bathroom.", "pot-tee", "Respond right away, every time, so the learner trusts the card. Practice before going out.", { pinned: true }),
+  c("pinned", "hand", "Help", "Help me. I need help.", "eh", "Teach this early. It must always work, and every use gets a quick, calm response.", { pinned: true }),
+  c("pinned", "doctor", "Doctor", "Take me to the doctor.", "doc-doc", "Show a photo of their doctor or clinic. Use it for checkups and when they feel unwell.", { pinned: true }),
+  c("pinned", "sos", "Call 911", "Call 911.", "nine", T911, { pinned: true }),
+  c("pinned", "phone-heart", "Call Mom", "Call my mom.", "ma-ma", "The trainer sets the contact and photo. The learner taps twice: first to see 'Call Mom?', then the green check to call.", { pinned: true }),
+  c("pinned", "shirt", "Dressing", "I need help with dressing.", "dress", "Teach while getting dressed. Break it into shirt, pants and shoes if needed.", { pinned: true }),
+  c("pinned", "bath", "Bath", "I need a bath.", "ba-ba", "Teach around bath time. Show bath toys or the tub.", { pinned: true }),
+
+  // Other urgent
+  c("urgent", "pain", "Pain", "I am in pain. Is it sharp or dull?", "ow", "Offer two follow-up pictures: sharp (a jagged zigzag) and dull (a soft, heavy cloud). Then show a body picture to point to where it hurts."),
+  c("urgent", "headache", "Headache", "I have a headache.", "head", "Teach when they rub their head. Offer quiet, dim lights and a drink of water."),
+  c("urgent", "sick", "Sick", "I feel sick.", "ick", "Tell a caregiver. Check for fever, a sore tummy or tiredness."),
+  c("urgent", "lungs", "Can't breathe", "I can't breathe.", "huh-huh", "Treat as urgent. Follow any asthma or breathing plan, and get help right away."),
+  c("urgent", "allergy", "Allergy", "I have an allergy.", "al-gee", "Keep the learner's allergy information with every caregiver. Teach it calmly, never by exposing them to a trigger."),
+  c("urgent", "lost", "Lost", "I'm lost.", "loss", "Practice in safe places. Link it to the Call Mom card and an ID card."),
+  c("urgent", "scared", "Scared", "I'm scared.", "scare", "Stay calm and close. Offer comfort, then use choices to find out what scared them."),
+  c("urgent", "hurt", "Someone hurt me", "Someone hurt me.", "hurt", "Believe them and keep them safe. Follow your safeguarding steps, and never make them repeat details as practice."),
+  c("urgent", "stop", "Stop", "Stop.", "sss", "Teach during play: stop the game when they say stop, every single time."),
+  c("urgent", "loud", "Too loud", "It's too loud.", "loud", "Offer headphones or a quiet space, and lower the noise quickly."),
+  c("urgent", "water", "Thirsty", "I am very thirsty.", "wa-wa", "Teach when they are clearly thirsty, then give a drink right away."),
+  c("urgent", "food", "Hungry", "I am very hungry.", "num-num", "Teach at meal or snack time, then offer food."),
+  c("urgent", "tired", "Tired", "I am very tired.", "tie-tie", "Teach near rest time. Offer a quiet place to lie down."),
+  c("urgent", "dizzy", "Dizzy", "I feel dizzy.", "diz", "Help them sit or lie down, and tell a caregiver."),
+  c("urgent", "tummy", "Tummy hurts", "My tummy hurts.", "tum", "Ask if it is sharp or dull, and offer comfort. Tell a caregiver if it lasts."),
+  c("urgent", "fever", "Fever", "I feel hot. I think I have a fever.", "hot", "Check their temperature and contact a caregiver."),
+  c("urgent", "notouch", "Don't touch me", "Please don't touch me.", "no", "Respect it immediately. This teaches body safety and consent."),
+  c("urgent", "shield", "Safe place", "I want to go somewhere safe.", "safe", "Agree on a known calm place and go there together."),
+
+  // Fun & Play
+  c("play", "ball", "Play ball", "Can we play ball?", "ball", "Use a real ball. Celebrate every try, caught or not."),
+  c("play", "playmat", "Play", "I want to play.", "pay", "Follow their lead on what 'play' means to them."),
+  c("play", "teddy", "My toy", "I want my toy.", "toy", "A photo of their own favorite toy can be the drawing."),
+  c("play", "blocks", "Blocks", "Let's build with blocks.", "blok", "Stack together and name the colors."),
+  c("play", "crayon", "Draw", "Let's draw.", "draw", "Offer big crayons and let them choose the colors."),
+  c("play", "music", "Music", "I want music.", "mu-mu", "Play a favorite song."),
+  c("play", "dance", "Dance", "Let's dance.", "da-da", "Move together, even small movements count."),
+  c("play", "puzzle", "Puzzle", "Let's do a puzzle.", "puz", "Start with two-piece puzzles."),
+  c("play", "bubbles", "Bubbles", "I want bubbles.", "buh", "Blow a few, then pause and wait for them to ask again."),
+  c("play", "book", "Read a book", "Read me a book.", "book", "Pick a picture book they love and pause for them to 'say' a word."),
+  c("play", "sing", "Sing", "Let's sing.", "sing", "Sing a familiar song slowly."),
+  c("play", "game", "Game", "Let's play a game.", "game", "Choose a simple turn-taking game."),
+  c("play", "palette", "Coloring", "Let's color.", "col", "Use big crayons and large paper."),
+  c("play", "hide", "Hide and seek", "Let's play hide and seek.", "hide", "Play in a small, safe space."),
+
+  // Outings
+  c("outings", "fish", "Fishing", "Can we go fishing?", "fish", "Use a picture of a fish or fishing rod. Connect it to a real trip when you can."),
+  c("outings", "walk", "Walk", "Can I go for a walk?", "wawk", "Put on shoes together and go."),
+  c("outings", "swim", "Swimming", "Can I go swimming?", "swim", "Only with close adult supervision. Show a swimsuit."),
+  c("outings", "sun", "Outside", "Can I go outside?", "ow-sy", "Open the door and go outside together when they ask."),
+  c("outings", "tree", "Park", "Can we go to the park?", "park", "Show a photo of their own park."),
+  c("outings", "slide", "Playground", "Can we go to the playground?", "slide", "Name their favorite equipment, like the slide or swing."),
+  c("outings", "car", "Car ride", "Can we go for a car ride?", "vroom", "Buckle up together and name things you see."),
+  c("outings", "cart", "Store", "Can we go to the store?", "store", "Let them choose one item."),
+  c("outings", "giraffe", "Zoo", "Can we go to the zoo?", "zoo", "Use animal pictures and sounds."),
+  c("outings", "beach", "Beach", "Can we go to the beach?", "beach", "Show sand and water pictures."),
+  c("outings", "library", "Library", "Can we go to the library?", "lib", "Let them choose the books."),
+  c("outings", "picnic", "Picnic", "Can we have a picnic?", "pic", "Pack a snack basket together."),
+  c("outings", "bike", "Bike ride", "Can we ride bikes?", "bike", "Helmet first, every time."),
+  c("outings", "house", "Visit family", "Can we visit family?", "fam", "Show family photos."),
+
+  // Social
+  c("social", "wave", "Hello", "Hello.", "ha-lo", "Greet them at the start of every session."),
+  c("social", "bye", "Goodbye", "Goodbye.", "bye-bye", "Wave goodbye at the end."),
+  c("social", "thanks", "Thank you", "Thank you.", "ta", "Model it whenever they receive something."),
+  c("social", "please", "Please", "Please.", "pee", "Pair it with requests they care about."),
+  c("social", "yes", "Yes", "Yes.", "yeah", "Offer clear choices so yes is easy to show."),
+  c("social", "no", "No", "No.", "no", "Honor every 'no'."),
+  c("social", "heart", "I love you", "I love you.", "luv", "Keep it warm and never force it."),
+  c("social", "hug", "Hug", "I want a hug.", "hug", "Ask before hugging; let them start it."),
+  c("social", "come", "Come here", "Come here.", "come", "Go to them when they call."),
+  c("social", "talk", "How are you", "How are you?", "how", "Answer simply and wait for their turn."),
+  c("social", "happy", "Happy", "I am happy.", "hap", "Celebrate happy moments together."),
+  c("social", "together", "Play together", "Let's play together.", "tuh-geth", "Invite turn taking."),
+
+  // Friends list
+  c("friends", "friend-girl", "Jenny", "Can I see Jenny?", "Jen-jen", "Use a real photo of Jenny on this card when you can. Practice before visits.", { extra: ["Can Jenny come over?", "Can we go play with Jenny?", "I miss Jenny."] }),
+  c("friends", "friend-boy", "Tom", "Can we go play with Tom?", "Tom", "Use a real photo of Tom. Practice with a video call if Tom lives far away.", { extra: ["Can I see Tom?", "Can Tom come over?", "I miss Tom."] }),
+  c("friends", "add-friend", "Add friend", "Add a friend's name here.", "(their name)", "Editable example. Replace this card with a real friend's name and photo, then add phrases like 'Can I see ___?' and 'I miss ___.'", { placeholder: true }),
+  c("friends", "add-friend", "Add friend", "Add a friend's name here.", "(their name)", "Editable example. Replace this card with a real friend's name and photo.", { placeholder: true }),
+
+  // Daily Routine & Comfort
+  c("routine", "coat", "Coat", "I would like my coat.", "koh", "At the door, hold up the real coat next to the card."),
+  c("routine", "feet", "Feet cold", "My feet are cold.", "fee", "Offer socks or slippers, and put them on together."),
+  c("routine", "sunrise", "Wake up", "Good morning. Time to wake up.", "morn", "Start the day gently, with a favorite song or light."),
+  c("routine", "food", "Breakfast", "I want breakfast.", "brek", "Use at breakfast time with real food in sight."),
+  c("routine", "sandwich", "Lunch", "I want lunch.", "lunch", "Offer two lunch choices."),
+  c("routine", "bowl", "Dinner", "I want dinner.", "din", "Let them help set the table."),
+  c("routine", "apple", "Snack", "I want a snack.", "snack", "Offer a healthy snack they like."),
+  c("routine", "toothbrush", "Brush teeth", "Time to brush my teeth.", "teeth", "Show the toothbrush and brush together."),
+  c("routine", "soap", "Wash hands", "Time to wash my hands.", "wash", "Sing a short hand-washing song at the sink."),
+  c("routine", "shoe", "Shoes", "Please put on my shoes.", "shoe", "Practice before outings."),
+  c("routine", "bed", "Bed", "I want to go to bed.", "bed", "Follow the same bedtime routine each night."),
+  c("routine", "blanket", "Blanket", "I want my blanket.", "blank", "Keep their comfort blanket close by."),
+  c("routine", "quiet", "Quiet", "I want it quiet.", "shhh", "Lower noise and lights."),
+  c("routine", "more", "More", "I want more.", "mo", "A core word. Use it often with favorite things."),
+  c("routine", "done", "All done", "All done.", "done", "Let them end an activity kindly with this card."),
+  c("routine", "chair", "Sit down", "I want to sit down.", "sit", "Offer their favorite seat."),
+
+  // Choices
+  c("choices", "phone", "Phone", "Can I have my phone?", "fo", "Agree on rules and times for the phone."),
+  c("choices", "tv", "TV", "Can I watch TV?", "tee-vee", "Agree on a time limit together."),
+  c("choices", "moon", "Stay up late", "Can I stay up late?", "late", "Explain bedtime kindly and offer a small compromise, like one more story."),
+  c("choices", "cake", "Dessert", "Can I have dessert?", "sweet", "Offer after a meal, with two dessert choices."),
+  c("choices", "this", "This one", "I want this one.", "this", "Put two objects in front of them."),
+  c("choices", "that", "That one", "I want that one.", "dat", "Point to the farther object while saying it."),
+  c("choices", "again", "Again", "Again, please.", "gain", "Repeat fun activities on request."),
+  c("choices", "else", "Something else", "I want something else.", "else", "Offer a new choice without pressure."),
+  c("choices", "no", "Don't want it", "I don't want that.", "no-dat", "Respect refusal. Offer another option."),
+  c("choices", "turn", "My turn", "Can I have a turn?", "turn", "Use in turn-taking games."),
+  c("choices", "choose", "Choose", "I want to choose.", "choose", "Offer two clear options."),
+  c("choices", "clock", "Not now", "Not now.", "not", "Accept 'not now' and come back later."),
+  c("choices", "first", "Go first", "Can I go first?", "first", "Take turns going first."),
+  c("choices", "later", "Later", "Maybe later.", "lay", "Use a simple visual schedule to show when 'later' is."),
+];
+
+function Cartoon({ name }: { name: string }) {
+  const k = { stroke: "#111111", strokeWidth: 3, strokeLinejoin: "round" as const, strokeLinecap: "round" as const, fill: "none" };
+  const face = (cx: number, cy: number, sad = false) => (
+    <g {...k}>
+      <circle cx={cx - 7} cy={cy - 3} r={2} fill="#111" />
+      <circle cx={cx + 7} cy={cy - 3} r={2} fill="#111" />
+      {sad ? <path d={`M${cx - 7} ${cy + 9} Q${cx} ${cy + 3} ${cx + 7} ${cy + 9}`} /> : <path d={`M${cx - 7} ${cy + 5} Q${cx} ${cy + 12} ${cx + 7} ${cy + 5}`} />}
+    </g>
+  );
+  let body: ReactNode;
+  switch (name) {
+    case "pill": body = (<g {...k}><g transform="rotate(-40 50 50)"><rect x={22} y={38} width={56} height={24} rx={12} fill="#FFFFFF" /><path d="M50 38 v24" /><rect x={50} y={38} width={28} height={24} rx={0} fill="#E53935" /></g></g>); break;
+    case "toilet": body = (<g {...k}><rect x={25} y={15} width={30} height={28} rx={3} fill="#FFFFFF" /><path d="M30 52 h40 q0 25 -20 25 q-20 0 -20 -25z" fill="#FFFFFF" /><path d="M35 77 l-3 10 h36 l-3 -10" fill="#FFFFFF" /><circle cx={48} cy={24} r={3} fill="#111" /></g>); break;
+    case "hand": body = (<g {...k}><path d="M30 85 V45 a5 5 0 0 1 10 0 V30 a5 5 0 0 1 10 0 v12 V25 a5 5 0 0 1 10 0 v18 V35 a5 5 0 0 1 10 0 v30 q0 20 -20 20 q-12 0 -20 -10z" fill="#FFCC80" /><path d="M15 25 l-6 -6 M50 12 V5 M82 25 l6 -6" /></g>); break;
+    case "doctor": body = (<g {...k}><rect x={18} y={22} width={64} height={56} rx={8} fill="#FFFFFF" /><path d="M38 22 v-8 h24 v8" /><path d="M50 34 v32 M34 50 h32" stroke="#D32F2F" strokeWidth={9} /></g>); break;
+    case "sos": body = (<g {...k}><rect x={32} y={10} width={36} height={80} rx={7} fill="#FFFFFF" /><rect x={38} y={22} width={24} height={48} fill="#E53935" /><text x={50} y={52} fontSize={15} fontWeight={800} textAnchor="middle" fill="#FFFFFF" stroke="none">911</text><circle cx={50} cy={80} r={3} fill="#111" /></g>); break;
+    case "phone-heart": body = (<g {...k}><path d="M25 20 q-8 0 -6 12 q4 28 25 45 q14 10 24 4 l5 -8 l-15 -10 l-7 6 q-12 -7 -17 -19 l7 -5 l-8 -17z" fill="#66BB6A" /><path d="M70 20 q-6 -8 -12 0 q-4 6 12 18 q16 -12 12 -18 q-6 -8 -12 0z" fill="#E53935" /></g>); break;
+    case "shirt": body = (<g {...k}><path d="M35 18 L15 30 l8 16 l9 -5 v42 h36 V41 l9 5 l8 -16 L65 18 q-15 12 -30 0z" fill="#42A5F5" /></g>); break;
+    case "bath": body = (<g {...k}><path d="M12 50 h76 q-2 28 -20 32 H32 q-18 -4 -20 -32z" fill="#FFFFFF" /><path d="M24 50 V25 q0 -10 10 -10" /><circle cx={42} cy={36} r={4} fill="#90CAF9" /><circle cx={55} cy={30} r={6} fill="#90CAF9" /><circle cx={66} cy={40} r={3} fill="#90CAF9" /><path d="M30 82 l-3 8 M70 82 l3 8" /></g>); break;
+    case "pain": body = (<g {...k}><circle cx={50} cy={52} r={32} fill="#FFCC80" />{face(50, 52, true)}<path d="M70 10 l-10 16 h9 l-7 14 l16 -18 h-9 l7 -12z" fill="#FDD835" /></g>); break;
+    case "headache": body = (<g {...k}><circle cx={50} cy={55} r={30} fill="#FFCC80" />{face(50, 58, true)}<path d="M30 22 l8 -8 l6 8 l8 -8 l6 8 l8 -8" stroke="#D32F2F" /></g>); break;
+    case "sick": body = (<g {...k}><circle cx={50} cy={52} r={32} fill="#C5E1A5" />{face(50, 52, true)}<rect x={62} y={8} width={8} height={26} rx={4} fill="#FFFFFF" /><circle cx={66} cy={36} r={7} fill="#E53935" /></g>); break;
+    case "lungs": body = (<g {...k}><path d="M50 12 v30 M50 42 q-6 -12 -16 -8 q-16 8 -18 36 q-1 12 10 12 q12 0 18 -10 q4 -8 6 -30z" fill="#F48FB1" /><path d="M50 42 q6 -12 16 -8 q16 8 18 36 q1 12 -10 12 q-12 0 -18 -10 q-4 -8 -6 -30z" fill="#F48FB1" /></g>); break;
+    case "allergy": body = (<g {...k}><circle cx={42} cy={55} r={28} fill="#FFCC80" />{face(42, 55, true)}<path d="M72 50 q14 -4 14 6" /><path d="M74 64 q12 2 12 -6" /><circle cx={85} cy={30} r={5} fill="#FFF176" /><circle cx={85} cy={18} r={5} fill="#FFF176" /></g>); break;
+    case "lost": body = (<g {...k}><path d="M50 90 q-24 -30 -24 -48 a24 24 0 0 1 48 0 q0 18 -24 48z" fill="#E53935" /><text x={50} y={52} fontSize={30} fontWeight={800} textAnchor="middle" fill="#FFFFFF" stroke="none">?</text></g>); break;
+    case "scared": body = (<g {...k}><circle cx={50} cy={52} r={32} fill="#FFCC80" /><circle cx={40} cy={46} r={5} fill="#FFFFFF" /><circle cx={60} cy={46} r={5} fill="#FFFFFF" /><circle cx={40} cy={47} r={2} fill="#111" /><circle cx={60} cy={47} r={2} fill="#111" /><ellipse cx={50} cy={66} rx={6} ry={8} /></g>); break;
+    case "hurt": body = (<g {...k}><rect x={15} y={38} width={70} height={24} rx={6} transform="rotate(-30 50 50)" fill="#FFE0B2" /><rect x={40} y={40} width={20} height={20} rx={3} transform="rotate(-30 50 50)" fill="#FFFFFF" /></g>); break;
+    case "stop": body = (<g {...k}><path d="M30 10 h40 l20 20 v40 l-20 20 h-40 l-20 -20 v-40z" fill="#E53935" /><text x={50} y={58} fontSize={20} fontWeight={800} textAnchor="middle" fill="#FFFFFF" stroke="none">STOP</text></g>); break;
+    case "loud": body = (<g {...k}><path d="M15 40 h15 l20 -16 v52 l-20 -16 h-15z" fill="#90A4AE" /><path d="M60 35 q10 15 0 30 M70 25 q18 25 0 50" /></g>); break;
+    case "water": body = (<g {...k}><path d="M28 25 h40 l-5 62 h-30z" fill="#FFFFFF" /><path d="M31 50 h34 l-3 37 h-28z" fill="#42A5F5" stroke="none" /><path d="M28 25 h40 l-5 62 h-30z" /></g>); break;
+    case "food": body = (<g {...k}><ellipse cx={50} cy={60} rx={38} ry={12} fill="#FFFFFF" /><path d="M25 55 q25 -35 50 0z" fill="#FFB74D" /><path d="M20 30 v-15 M20 15 v15 M80 15 v30" /></g>); break;
+    case "tired": body = (<g {...k}><circle cx={46} cy={56} r={30} fill="#FFCC80" /><path d="M32 52 h10 M50 52 h10" /><path d="M38 68 h16" /><path d="M70 10 q-14 6 -6 22 q-16 -4 -10 -20 q6 -10 16 -2z" fill="#FFF176" /><text x={78} y={36} fontSize={16} fontWeight={800} stroke="none" fill="#111">z</text></g>); break;
+    case "dizzy": body = (<g {...k}><circle cx={50} cy={55} r={30} fill="#FFCC80" /><path d="M36 50 l8 6 l-8 0 M56 50 l8 6 l-8 0" /><path d="M40 70 q10 -6 20 0" /><path d="M50 18 a12 8 0 1 1 -10 6" /></g>); break;
+    case "tummy": body = (<g {...k}><circle cx={50} cy={50} r={36} fill="#FFCC80" /><circle cx={50} cy={54} r={3} fill="#111" /><path d="M35 50 q-8 -18 8 -22 M65 50 q8 -18 -8 -22" stroke="#E53935" /></g>); break;
+    case "fever": body = (<g {...k}><circle cx={40} cy={55} r={28} fill="#FFAB91" />{face(40, 55, true)}<rect x={74} y={14} width={10} height={56} rx={5} fill="#FFFFFF" /><circle cx={79} cy={74} r={9} fill="#E53935" /><path d="M79 30 v40" stroke="#E53935" strokeWidth={5} /></g>); break;
+    case "notouch": body = (<g {...k}><circle cx={50} cy={50} r={36} fill="#FFFFFF" stroke="#D32F2F" strokeWidth={7} /><path d="M38 78 V46 a4 4 0 0 1 8 0 V34 a4 4 0 0 1 8 0 v10 V32 a4 4 0 0 1 8 0 v34 q0 12 -12 12z" fill="#FFCC80" /><path d="M24 24 l52 52" stroke="#D32F2F" strokeWidth={7} /></g>); break;
+    case "shield": body = (<g {...k}><path d="M50 10 l34 12 v26 q0 28 -34 42 q-34 -14 -34 -42 V22z" fill="#66BB6A" /><path d="M34 50 l11 11 l22 -24" stroke="#FFFFFF" strokeWidth={7} /></g>); break;
+    case "ball": body = (<g {...k}><circle cx={50} cy={50} r={36} fill="#FFFFFF" /><path d="M50 35 l14 10 l-5 17 h-18 l-5 -17z" fill="#111" /><path d="M50 35 V14 M64 45 l20 -8 M59 62 l12 20 M41 62 l-12 20 M36 45 l-20 -8" /></g>); break;
+    case "playmat": body = (<g {...k}><ellipse cx={50} cy={70} rx={40} ry={18} fill="#81C784" /><circle cx={36} cy={40} r={18} fill="#EF5350" /><path d="M36 22 v36 M18 40 h36" /><rect x={58} y={28} width={26} height={26} rx={4} fill="#42A5F5" /></g>); break;
+    case "bye": body = (<g {...k}><rect x={22} y={10} width={44} height={80} rx={3} fill="#BCAAA4" /><circle cx={57} cy={52} r={3.5} fill="#111" /><path d="M70 34 q10 16 0 32 M78 26 q16 24 0 50" /></g>); break;
+    case "thanks": body = (<g {...k}><circle cx={50} cy={30} r={16} fill="#FFF59D" /><path d="M50 18 l3.5 7 l8 1 l-6 5.5 l1.5 8 l-7 -4 l-7 4 l1.5 -8 l-6 -5.5 l8 -1z" fill="#FFB300" /><path d="M12 90 q4 -30 22 -30 h32 q18 0 22 30" fill="#FFCC80" /><path d="M40 66 q10 10 20 0" /></g>); break;
+    case "sandwich": body = (<g {...k}><path d="M14 40 q36 -30 72 0z" fill="#FFCC80" /><path d="M10 44 h80 v8 h-80z" fill="#66BB6A" /><path d="M10 54 h80 v8 h-80z" fill="#FFEE58" /><path d="M14 64 h72 v18 h-72z" fill="#FFCC80" /><circle cx={32} cy={30} r={2} fill="#8D6E63" stroke="none" /><circle cx={50} cy={24} r={2} fill="#8D6E63" stroke="none" /><circle cx={66} cy={30} r={2} fill="#8D6E63" stroke="none" /></g>); break;
+    case "bowl": body = (<g {...k}><path d="M12 46 h76 q-2 36 -38 36 q-36 0 -38 -36z" fill="#90CAF9" /><path d="M22 46 q4 -10 12 -4 q6 -10 14 -2 q8 -10 14 0 q8 -8 16 6" fill="#FFF9C4" /><path d="M40 28 q-6 -8 0 -16 M56 28 q-6 -8 0 -16" /></g>); break;
+    case "library": body = (<g {...k}><path d="M10 32 L50 10 l40 22z" fill="#BCAAA4" /><rect x={16} y={36} width={10} height={42} fill="#EEEEEE" /><rect x={36} y={36} width={10} height={42} fill="#EEEEEE" /><rect x={56} y={36} width={10} height={42} fill="#EEEEEE" /><rect x={76} y={36} width={10} height={42} fill="#EEEEEE" /><rect x={10} y={80} width={80} height={10} fill="#BCAAA4" /></g>); break;
+    case "teddy": body = (<g {...k}><circle cx={28} cy={25} r={11} fill="#A1887F" /><circle cx={72} cy={25} r={11} fill="#A1887F" /><circle cx={50} cy={48} r={30} fill="#A1887F" /><ellipse cx={50} cy={60} rx={14} ry={10} fill="#D7CCC8" /><circle cx={50} cy={55} r={4} fill="#111" />{face(50, 50)}</g>); break;
+    case "blocks": body = (<g {...k}><rect x={12} y={52} width={36} height={36} fill="#EF5350" /><rect x={52} y={52} width={36} height={36} fill="#42A5F5" /><rect x={32} y={14} width={36} height={36} fill="#FFEE58" /></g>); break;
+    case "crayon": body = (<g {...k}><g transform="rotate(40 50 50)"><rect x={38} y={25} width={24} height={62} fill="#AB47BC" /><path d="M38 25 L50 6 l12 19z" fill="#CE93D8" /><path d="M38 40 h24 M38 72 h24" /></g></g>); break;
+    case "music": body = (<g {...k}><path d="M38 70 V20 l40 -10 v50" /><ellipse cx={28} cy={72} rx={11} ry={8} fill="#7E57C2" /><ellipse cx={68} cy={62} rx={11} ry={8} fill="#7E57C2" /><path d="M38 32 l40 -10" /></g>); break;
+    case "dance": body = (<g {...k}><circle cx={50} cy={18} r={10} fill="#FFCC80" /><path d="M50 28 v30 M50 36 l-25 -14 M50 36 l28 -10 M50 58 l-18 30 M50 58 l20 30" /></g>); break;
+    case "puzzle": body = (<g {...k}><path d="M18 20 h26 q-4 -12 6 -12 q10 0 6 12 h26 v26 q12 -4 12 6 q0 10 -12 6 v26 h-64z" fill="#26A69A" /></g>); break;
+    case "bubbles": body = (<g {...k}><circle cx={38} cy={60} r={24} fill="#B3E5FC" /><circle cx={70} cy={30} r={16} fill="#B3E5FC" /><circle cx={80} cy={68} r={9} fill="#B3E5FC" /><path d="M28 52 q4 -6 10 -6" stroke="#FFFFFF" /></g>); break;
+    case "book": body = (<g {...k}><path d="M50 25 q-18 -12 -38 -6 v60 q20 -6 38 6 q18 -12 38 -6 v-60 q-20 -6 -38 6z" fill="#FFFFFF" /><path d="M50 25 v60" /><path d="M22 38 h18 M22 50 h18 M60 38 h18 M60 50 h18" /></g>); break;
+    case "sing": body = (<g {...k}><rect x={38} y={10} width={24} height={44} rx={12} fill="#BDBDBD" /><path d="M30 44 q0 24 20 24 q20 0 20 -24 M50 68 v18 M36 86 h28" /><path d="M75 20 q8 6 0 14" /></g>); break;
+    case "game": body = (<g {...k}><rect x={22} y={22} width={56} height={56} rx={10} fill="#FFFFFF" /><circle cx={36} cy={36} r={5} fill="#111" /><circle cx={64} cy={36} r={5} fill="#111" /><circle cx={50} cy={50} r={5} fill="#111" /><circle cx={36} cy={64} r={5} fill="#111" /><circle cx={64} cy={64} r={5} fill="#111" /></g>); break;
+    case "palette": body = (<g {...k}><path d="M50 14 q38 0 38 32 q0 16 -16 14 q-10 -2 -6 8 q4 12 -12 14 q-40 4 -42 -34 q-2 -34 38 -34z" fill="#FFE0B2" /><circle cx={32} cy={38} r={6} fill="#E53935" /><circle cx={50} cy={28} r={6} fill="#1E88E5" /><circle cx={68} cy={36} r={6} fill="#FDD835" /><circle cx={30} cy={60} r={6} fill="#43A047" /></g>); break;
+    case "hide": body = (<g {...k}><path d="M20 30 q30 -14 60 0 v50 q-30 14 -60 0z" fill="#8D6E63" /><circle cx={50} cy={42} r={14} fill="#FFCC80" />{face(50, 42)}<path d="M10 70 h80" stroke="#558B2F" strokeWidth={8} /></g>); break;
+    case "fish": body = (<g {...k}><ellipse cx={44} cy={52} rx={30} ry={20} fill="#FF8A65" /><path d="M72 52 l18 -16 v32z" fill="#FF8A65" /><circle cx={28} cy={48} r={3} fill="#111" /><path d="M50 14 q20 4 30 22" /><path d="M80 36 l-2 -8" /></g>); break;
+    case "walk": body = (<g {...k}><circle cx={52} cy={16} r={9} fill="#FFCC80" /><path d="M52 26 l-4 30 M48 36 l-16 8 M50 36 l18 4 M48 56 l-14 32 M48 56 l18 14 l4 18" /></g>); break;
+    case "swim": body = (<g {...k}><circle cx={36} cy={40} r={10} fill="#FFCC80" /><path d="M46 46 q20 -10 34 4" /><path d="M56 34 l14 -16" /><path d="M8 70 q10 -8 20 0 t20 0 t20 0 t20 0 M8 84 q10 -8 20 0 t20 0 t20 0 t20 0" stroke="#1E88E5" /></g>); break;
+    case "sun": body = (<g {...k}><circle cx={50} cy={45} r={20} fill="#FDD835" /><path d="M50 8 v10 M50 72 v10 M13 45 h10 M77 45 h10 M24 19 l7 7 M69 64 l7 7 M24 71 l7 -7 M69 26 l7 -7" /><path d="M8 90 h84" stroke="#558B2F" strokeWidth={6} /></g>); break;
+    case "tree": body = (<g {...k}><rect x={44} y={60} width={12} height={30} fill="#8D6E63" /><circle cx={50} cy={40} r={28} fill="#66BB6A" /><circle cx={30} cy={52} r={16} fill="#66BB6A" /><circle cx={70} cy={52} r={16} fill="#66BB6A" /></g>); break;
+    case "slide": body = (<g {...k}><path d="M20 85 V25 M20 25 h20 M40 25 q0 40 48 60" /><path d="M28 45 h-8 M28 60 h-8 M28 75 h-8" /></g>); break;
+    case "car": body = (<g {...k}><path d="M12 62 v-12 l12 -4 l10 -18 h32 l12 18 l10 4 v12z" fill="#EF5350" /><path d="M38 32 l-6 14 h36 l-6 -14z" fill="#BBDEFB" /><circle cx={30} cy={64} r={9} fill="#333" /><circle cx={70} cy={64} r={9} fill="#333" /></g>); break;
+    case "cart": body = (<g {...k}><path d="M10 18 h12 l10 44 h46 l10 -32 h-62" /><circle cx={38} cy={76} r={6} fill="#333" /><circle cx={72} cy={76} r={6} fill="#333" /></g>); break;
+    case "giraffe": body = (<g {...k}><path d="M40 90 v-40 q0 -20 14 -22 l4 -14 h16 l-4 14 q6 4 2 10 h-14 q-6 4 -6 14 v38z" fill="#FFD54F" /><circle cx={56} cy={56} r={3} fill="#A1662F" stroke="none" /><circle cx={50} cy={72} r={4} fill="#A1662F" stroke="none" /><circle cx={66} cy={26} r={2} fill="#111" /></g>); break;
+    case "beach": body = (<g {...k}><path d="M50 40 v48" /><path d="M14 42 q36 -40 72 0 q-18 -8 -36 0 q-18 -8 -36 0z" fill="#EF5350" /><path d="M8 88 q20 -8 42 0 t42 0" stroke="#FBC02D" strokeWidth={6} /></g>); break;
+    case "picnic": body = (<g {...k}><path d="M15 45 h70 l-8 40 h-54z" fill="#BCAAA4" /><path d="M30 45 q20 -36 40 0" /><path d="M15 58 h70" /><path d="M40 45 v40 M60 45 v40" /></g>); break;
+    case "bike": body = (<g {...k}><circle cx={24} cy={66} r={18} /><circle cx={76} cy={66} r={18} /><path d="M24 66 l18 -30 h22 l12 30 M42 36 l10 30 h-28 M64 36 l-4 -12 h10" /></g>); break;
+    case "house": body = (<g {...k}><path d="M15 48 L50 16 l35 32" fill="#E57373" /><rect x={24} y={48} width={52} height={40} fill="#FFF9C4" /><rect x={42} y={62} width={16} height={26} fill="#8D6E63" /></g>); break;
+    case "wave": body = (<g {...k}><path d="M34 86 V50 a5 5 0 0 1 10 0 V30 a5 5 0 0 1 9 0 v16 V24 a5 5 0 0 1 9 0 v22 V32 a5 5 0 0 1 9 0 v32 q0 22 -19 22z" fill="#FFCC80" /><path d="M18 30 q-6 10 0 20 M82 30 q6 10 0 20" /></g>); break;
+    case "heart": body = (<g {...k}><path d="M50 84 q-38 -24 -38 -46 q0 -20 18 -20 q12 0 20 12 q8 -12 20 -12 q18 0 18 20 q0 22 -38 46z" fill="#EF5350" /></g>); break;
+    case "please": body = (<g {...k}><path d="M20 60 q10 -10 20 -4 l10 -30 a5 5 0 0 1 9 3 l-6 22 h22 q8 0 6 8 l-8 24 h-40z" fill="#FFCC80" /><path d="M14 56 v30 h10 v-30z" fill="#90CAF9" /></g>); break;
+    case "yes": body = (<g {...k}><circle cx={50} cy={50} r={36} fill="#A5D6A7" /><path d="M32 52 l12 12 l24 -26" strokeWidth={7} /></g>); break;
+    case "no": body = (<g {...k}><circle cx={50} cy={50} r={36} fill="#FFCDD2" /><path d="M36 36 l28 28 M64 36 l-28 28" strokeWidth={7} /></g>); break;
+    case "hug": body = (<g {...k}><circle cx={34} cy={30} r={12} fill="#FFCC80" /><circle cx={66} cy={30} r={12} fill="#FFCC80" /><path d="M18 88 q0 -40 16 -40 q16 0 16 40 M50 88 q0 -40 16 -40 q16 0 16 40" fill="#90CAF9" /><path d="M30 56 q20 12 40 0" /></g>); break;
+    case "come": body = (<g {...k}><circle cx={70} cy={30} r={12} fill="#FFCC80" /><path d="M70 42 v30 M70 72 l-8 18 M70 72 l8 18" /><path d="M12 52 h40 M40 40 l14 12 l-14 12" stroke="#1E88E5" strokeWidth={6} /></g>); break;
+    case "talk": body = (<g {...k}><path d="M12 20 h56 q10 0 10 10 v22 q0 10 -10 10 h-30 l-14 12 v-12 h-12 q-10 0 -10 -10 v-22 q0 -10 10 -10z" fill="#FFFFFF" /><text x={40} y={52} fontSize={30} fontWeight={800} textAnchor="middle" fill="#111" stroke="none">?</text></g>); break;
+    case "happy": body = (<g {...k}><circle cx={50} cy={50} r={36} fill="#FFF176" />{face(50, 50)}</g>); break;
+    case "together": body = (<g {...k}><circle cx={30} cy={28} r={11} fill="#FFCC80" /><circle cx={70} cy={28} r={11} fill="#FFCC80" /><path d="M16 88 q0 -40 14 -40 q14 0 14 40 M56 88 q0 -40 14 -40 q14 0 14 40" fill="#CE93D8" /><circle cx={50} cy={62} r={8} fill="#EF5350" /></g>); break;
+    case "friend-girl": body = (<g {...k}><path d="M24 40 q0 -28 26 -28 q26 0 26 28 v30 h-10 v-26 q-16 -4 -32 0 v26 h-10z" fill="#6D4C41" /><circle cx={50} cy={42} r={22} fill="#FFCC80" />{face(50, 42)}<path d="M22 90 q4 -24 28 -24 q24 0 28 24" fill="#F48FB1" /></g>); break;
+    case "friend-boy": body = (<g {...k}><circle cx={50} cy={42} r={22} fill="#FFCC80" /><path d="M28 38 q4 -24 22 -22 q20 -2 22 20 q-12 -8 -22 -4 q-12 -2 -22 6z" fill="#3E2723" />{face(50, 44)}<path d="M22 90 q4 -24 28 -24 q24 0 28 24" fill="#42A5F5" /></g>); break;
+    case "add-friend": body = (<g {...k}><circle cx={42} cy={36} r={18} fill="#FFCC80" strokeDasharray="6 5" /><path d="M16 88 q2 -28 26 -28 q20 0 26 22" fill="#E0E0E0" strokeDasharray="6 5" /><circle cx={76} cy={70} r={16} fill="#66BB6A" /><path d="M76 61 v18 M67 70 h18" stroke="#FFFFFF" strokeWidth={5} /></g>); break;
+    case "coat": body = (<g {...k}><path d="M36 14 L14 28 l8 18 l8 -4 v46 h40 V42 l8 4 l8 -18 L64 14 l-14 12z" fill="#5C6BC0" /><path d="M50 26 v62" /><circle cx={56} cy={46} r={2.5} fill="#111" /><circle cx={56} cy={60} r={2.5} fill="#111" /></g>); break;
+    case "feet": body = (<g {...k}><path d="M30 14 q14 0 14 20 q0 14 -4 24 q-4 12 -12 12 q-12 0 -10 -16 q2 -12 0 -22 q-2 -18 12 -18z" fill="#FFCC80" /><path d="M30 78 v6 M22 76 v6 M36 76 v6" stroke="#42A5F5" /><path d="M62 30 l14 -10 l8 12 l-14 10 v44 q0 6 -8 6 q-8 0 -8 -6 V42z" fill="#90CAF9" /></g>); break;
+    case "sunrise": body = (<g {...k}><path d="M24 64 a26 26 0 0 1 52 0z" fill="#FDD835" /><path d="M8 64 h84 M14 78 h72" /><path d="M50 18 v10 M20 30 l7 7 M80 30 l-7 7" /></g>); break;
+    case "apple": body = (<g {...k}><path d="M50 30 q-12 -12 -26 -2 q-14 12 -6 36 q8 24 22 22 q6 -2 10 -2 q4 0 10 2 q14 2 22 -22 q8 -24 -6 -36 q-14 -10 -26 2z" fill="#E53935" /><path d="M50 30 q0 -12 8 -18" /><path d="M56 18 q12 -6 16 4 q-10 6 -16 -4z" fill="#66BB6A" /></g>); break;
+    case "toothbrush": body = (<g {...k}><g transform="rotate(-35 50 50)"><rect x={40} y={30} width={20} height={62} rx={8} fill="#29B6F6" /><rect x={38} y={8} width={24} height={24} rx={4} fill="#FFFFFF" /><path d="M44 10 v18 M50 10 v18 M56 10 v18" /></g></g>); break;
+    case "soap": body = (<g {...k}><rect x={18} y={50} width={64} height={32} rx={12} fill="#F8BBD0" /><circle cx={36} cy={34} r={12} fill="#E1F5FE" /><circle cx={60} cy={22} r={9} fill="#E1F5FE" /><circle cx={74} cy={40} r={6} fill="#E1F5FE" /></g>); break;
+    case "shoe": body = (<g {...k}><path d="M18 30 h22 l4 20 q10 8 30 12 q14 2 14 12 v6 h-70z" fill="#EF5350" /><path d="M18 70 h70" /><path d="M44 44 l10 -4 M48 52 l10 -4" /></g>); break;
+    case "bed": body = (<g {...k}><path d="M12 30 v58 M88 56 v32" /><path d="M12 56 h76 v18 h-76z" fill="#90CAF9" /><rect x={18} y={42} width={24} height={14} rx={5} fill="#FFFFFF" /></g>); break;
+    case "blanket": body = (<g {...k}><path d="M18 18 h64 v64 h-64z" fill="#CE93D8" /><path d="M18 40 h64 M18 62 h64 M40 18 v64 M62 18 v64" /><path d="M18 82 v8 M30 82 v8 M42 82 v8 M54 82 v8 M66 82 v8 M78 82 v8" /></g>); break;
+    case "quiet": body = (<g {...k}><path d="M15 40 h15 l20 -16 v52 l-20 -16 h-15z" fill="#90A4AE" /><path d="M62 38 l22 24 M84 38 l-22 24" stroke="#D32F2F" strokeWidth={6} /></g>); break;
+    case "more": body = (<g {...k}><circle cx={50} cy={50} r={36} fill="#A5D6A7" /><path d="M50 30 v40 M30 50 h40" strokeWidth={8} /></g>); break;
+    case "done": body = (<g {...k}><path d="M24 12 v78" /><path d="M24 16 h56 l-12 16 l12 16 h-56z" fill="#FFFFFF" /><path d="M24 16 h14 v16 h-14 M38 32 h14 v16 h-14 M52 16 h14 v16 h-14" fill="#111" /></g>); break;
+    case "chair": body = (<g {...k}><path d="M28 14 v50 h44 M28 44 h44" /><rect x={24} y={58} width={52} height={10} rx={3} fill="#BCAAA4" /><path d="M30 68 v22 M70 68 v22" /></g>); break;
+    case "phone": body = (<g {...k}><rect x={30} y={8} width={40} height={84} rx={8} fill="#FFFFFF" /><rect x={36} y={20} width={28} height={56} fill="#BBDEFB" /><circle cx={50} cy={84} r={3} fill="#111" /></g>); break;
+    case "tv": body = (<g {...k}><rect x={10} y={28} width={80} height={52} rx={6} fill="#37474F" /><rect x={18} y={35} width={64} height={38} fill="#81D4FA" /><path d="M36 14 l14 14 l14 -14 M36 88 h28" /></g>); break;
+    case "moon": body = (<g {...k}><path d="M62 10 q-36 8 -28 44 q8 34 44 30 q-22 -10 -22 -36 q0 -26 6 -38z" fill="#FFF176" /><circle cx={76} cy={24} r={3} fill="#111" /><circle cx={84} cy={44} r={2} fill="#111" /></g>); break;
+    case "cake": body = (<g {...k}><path d="M18 50 h64 v36 h-64z" fill="#F8BBD0" /><path d="M18 50 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 v-8 q-32 -12 -64 0z" fill="#FFFFFF" /><rect x={47} y={18} width={6} height={20} fill="#FFF176" /><path d="M50 8 q6 6 0 10 q-6 -4 0 -10z" fill="#FF7043" /></g>); break;
+    case "this": body = (<g {...k}><rect x={30} y={30} width={40} height={40} rx={6} fill="#FFD54F" /><path d="M50 6 v16 M42 14 l8 8 l8 -8" stroke="#D32F2F" strokeWidth={5} /></g>); break;
+    case "that": body = (<g {...k}><rect x={14} y={50} width={30} height={30} rx={5} fill="#B0BEC5" /><rect x={60} y={18} width={26} height={26} rx={5} fill="#FFD54F" /><path d="M36 60 q20 -10 34 -26" strokeDasharray="5 5" /></g>); break;
+    case "again": body = (<g {...k}><path d="M78 40 a30 30 0 1 0 4 26" /><path d="M80 18 v22 h-22" /></g>); break;
+    case "else": body = (<g {...k}><rect x={14} y={30} width={30} height={40} rx={5} fill="#B0BEC5" /><path d="M52 50 h30 M72 40 l10 10 l-10 10" strokeWidth={5} /><path d="M70 18 l4 8 l8 4 l-8 4 l-4 8 l-4 -8 l-8 -4 l8 -4z" fill="#FFF176" /></g>); break;
+    case "turn": body = (<g {...k}><circle cx={30} cy={36} r={12} fill="#FFCC80" /><circle cx={70} cy={36} r={12} fill="#FFCC80" /><path d="M20 80 h60 M66 68 l14 12 l-14 12" stroke="#1E88E5" strokeWidth={6} /></g>); break;
+    case "choose": body = (<g {...k}><rect x={12} y={34} width={32} height={32} rx={5} fill="#EF5350" /><rect x={56} y={34} width={32} height={32} rx={5} fill="#42A5F5" /><path d="M50 10 v16" /><path d="M42 18 l8 8 l8 -8" /></g>); break;
+    case "clock": body = (<g {...k}><circle cx={50} cy={50} r={36} fill="#FFFFFF" /><path d="M50 28 v22 l16 10" strokeWidth={5} /></g>); break;
+    case "first": body = (<g {...k}><circle cx={50} cy={58} r={30} fill="#FFD54F" /><path d="M36 14 h28 l-6 18 h-16z" fill="#EF5350" /><text x={50} y={70} fontSize={32} fontWeight={800} textAnchor="middle" fill="#111" stroke="none">1</text></g>); break;
+    case "later": body = (<g {...k}><circle cx={42} cy={54} r={32} fill="#FFFFFF" /><path d="M42 34 v20 l14 8" strokeWidth={5} /><path d="M70 20 l16 10 l-16 10z" fill="#66BB6A" /></g>); break;
+    default: body = (<g {...k}><rect x={18} y={18} width={64} height={64} rx={10} fill="#FFFFFF" /></g>);
+  }
+  return (
+    <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" focusable="false" style={{ display: "block" }}>
+      {body}
+    </svg>
+  );
+}
+
+const CSS = `
+.fw button, .fw input { font: inherit; }
+.fw button:focus-visible, .fw input:focus-visible, .fw [tabindex]:focus-visible { outline: 5px solid #005FCC; outline-offset: 3px; }
+.fw-dark button:focus-visible, .fw-dark input:focus-visible, .fw-dark [tabindex]:focus-visible { outline-color: #FFD400; }
+.fw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; align-items: start; }
+.fw-cardbtn { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px; border-radius: 16px; cursor: pointer; color: #111; border: 4px solid #111; text-align: center; }
+.fw-dark .fw-cardbtn { color: #FFFFFF; border-color: #FFFFFF; }
+.fw-critical .fw-cardbtn { border-color: #C62828; border-width: 5px; }
+.fw-pinned .fw-cardbtn { border-color: #C62828; border-width: 7px; }
+.fw-detail { grid-column: 1 / -1; border: 4px solid #111; border-radius: 16px; padding: 18px 20px; font-size: 22px; line-height: 1.45; }
+.fw-dark .fw-detail { border-color: #FFFFFF; }
+.fw-tabs { display: flex; flex-wrap: wrap; gap: 16px; }
+.fw-tab { flex: 1 1 280px; min-height: 84px; font-size: 28px !important; font-weight: 800; border-radius: 18px; cursor: pointer; padding: 14px 18px; }
+.fw-ctl { min-height: 52px; min-width: 52px; font-size: 22px !important; font-weight: 700; border-radius: 12px; padding: 8px 16px; cursor: pointer; }
+.fw-jump { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 480px) { .fw-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; } .fw-tab { font-size: 22px !important; } }
+`;
+
+export default function App() {
+  const theme = useGrokTheme();
+  const dark = theme.kind === "dark";
+  const ink = theme.text.primary;
+  const paper = theme.bg.base;
+  const [top, setTop] = useState<Top>("critical");
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [query, setQuery] = useState("");
+  const [zoom, setZoom] = useState(1);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const pointers = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinch = useRef<{ dist: number; zoom: number } | null>(null);
+  const zoomRef = useRef(1);
+  zoomRef.current = zoom;
+
+  const clamp = (z: number) => Math.min(3, Math.max(0.5, Math.round(z * 100) / 100));
+
+  useEffect(() => {
+    const el = boardRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        setZoom((z) => clamp(z - e.deltaY * 0.005));
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
+  const dist = () => {
+    const pts = Array.from(pointers.current.values());
+    if (pts.length < 2) return 0;
+    return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+  };
+  const onPD = (e: RPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "touch") return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2) pinch.current = { dist: dist(), zoom: zoomRef.current };
+  };
+  const onPM = (e: RPointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch.current && pointers.current.size === 2 && pinch.current.dist > 0) {
+      setZoom(clamp((pinch.current.zoom * dist()) / pinch.current.dist));
+    }
+  };
+  const onPU = (e: RPointerEvent<HTMLDivElement>) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size < 2) pinch.current = null;
+  };
+
+  const q = query.trim().toLowerCase();
+  const matches = (card: Card) =>
+    !q || [card.label, card.phrase, card.sound, card.note, ...(card.extra || [])].some((s) => s.toLowerCase().includes(q));
+
+  const groups = GROUPS.filter((g) => (q ? true : g.top === top));
+  const visible = useMemo(() => CARDS.filter((cd) => (q ? true : cd.top === top) && matches(cd)), [q, top]);
+
+  const setAll = (v: boolean) => {
+    const next: Record<string, boolean> = { ...open };
+    visible.forEach((cd) => { next[cd.id] = v; });
+    setOpen(next);
+  };
+
+  const countTop = (t: Top) => CARDS.filter((cd) => cd.top === t).length;
+  const groupColor = (key: string) => {
+    const g = GROUPS.find((x) => x.key === key);
+    return g ? (dark ? g.dark : g.light) : paper;
+  };
+
+  const ctlStyle: CSSProperties = { background: paper, color: ink, border: `3px solid ${ink}` };
+  const boardStyle = {
+    zoom,
+  } as CSSProperties;
+
+  const jump = (key: string) => {
+    const g = GROUPS.find((x) => x.key === key);
+    if (g) setTop(g.top);
+    setQuery("");
+    setTimeout(() => {
+      const el = document.getElementById("fw-" + key);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); el.focus(); }
+    }, 50);
+  };
+
+  return (
+    <Page title="First Words: Phrase Cards" width="full" summary={`${CARDS.length} phrase cards in two sections: Critical Emergency Events and Happy Events. Each card has a kid-friendly front (a small cartoon drawing with one word) and an adult layer underneath (the full phrase, an example learner sound, and a trainer note).`}>
+      <div className={"fw" + (dark ? " fw-dark" : "")} style={{ color: ink, fontSize: 21, lineHeight: 1.45 }}>
+        <style>{CSS}</style>
+
+        <div className="fw-tabs" role="tablist" aria-label="Choose a section">
+          <button
+            type="button" role="tab" id="tab-critical" aria-selected={top === "critical"} aria-controls="fw-panel"
+            className="fw-tab"
+            onClick={() => { setTop("critical"); setQuery(""); }}
+            style={{ background: top === "critical" ? "#B71C1C" : (dark ? "#3A1212" : "#FFEBEE"), color: top === "critical" ? "#FFFFFF" : ink, border: "6px solid #B71C1C", textDecoration: top === "critical" ? "underline" : "none" }}
+          >
+            Critical Emergency Events ({countTop("critical")}){top === "critical" ? " — showing" : ""}
+          </button>
+          <button
+            type="button" role="tab" id="tab-happy" aria-selected={top === "happy"} aria-controls="fw-panel"
+            className="fw-tab"
+            onClick={() => { setTop("happy"); setQuery(""); }}
+            style={{ background: top === "happy" ? "#FFD400" : (dark ? "#3D3608" : "#FFFDE7"), color: top === "happy" ? "#111111" : ink, border: "6px solid #C9A400", textDecoration: top === "happy" ? "underline" : "none" }}
+          >
+            Happy Events ({countTop("happy")}){top === "happy" ? " — showing" : ""}
+          </button>
+        </div>
+
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-end", marginTop: 22 }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: 4, flex: "1 1 280px", fontWeight: 700 }}>
+            Search all cards
+            <input
+              type="search" value={query} placeholder="e.g. walk, phone, pain"
+              onChange={(e) => setQuery(e.target.value)}
+              style={{ fontSize: 22, padding: "10px 14px", minHeight: 52, borderRadius: 12, border: `3px solid ${ink}`, background: paper, color: ink }}
+            />
+          </label>
+          <button type="button" className="fw-ctl" style={ctlStyle} onClick={() => setAll(true)}>Expand all</button>
+          <button type="button" className="fw-ctl" style={ctlStyle} onClick={() => setAll(false)}>Collapse all</button>
+          <div role="group" aria-label="Zoom the card board" style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+            <button type="button" className="fw-ctl" style={ctlStyle} aria-label="Zoom out" onClick={() => setZoom((z) => clamp(z - 0.25))}>−</button>
+            <span aria-live="polite" style={{ fontWeight: 700, minWidth: 90, textAlign: "center" }}>Zoom {Math.round(zoom * 100)}%</span>
+            <button type="button" className="fw-ctl" style={ctlStyle} aria-label="Zoom in" onClick={() => setZoom((z) => clamp(z + 0.25))}>+</button>
+            <button type="button" className="fw-ctl" style={ctlStyle} onClick={() => setZoom(1)}>Reset zoom</button>
+          </div>
+        </div>
+        <p style={{ margin: "10px 0 0", fontSize: 19 }}>To zoom: use the − and + buttons, pinch with two fingers on the board, or hold Ctrl and scroll (or pinch on a trackpad).</p>
+
+        <nav aria-label="Jump to a group" style={{ marginTop: 16 }}>
+          <div className="fw-jump">
+            {GROUPS.map((g) => (
+              <button key={g.key} type="button" className="fw-ctl" onClick={() => jump(g.key)}
+                style={{ background: dark ? g.dark : g.light, color: dark ? "#FFFFFF" : "#111111", border: `${g.top === "critical" ? 5 : 3}px solid ${g.top === "critical" ? "#C62828" : "#111111"}`, fontSize: 20 }}>
+                {g.key === "pinned" ? "★ " : ""}{g.name}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        <p aria-live="polite" style={{ fontWeight: 700, marginTop: 14 }}>
+          {q ? `${visible.length} card${visible.length === 1 ? "" : "s"} match “${query}” across both sections.` : `Showing ${visible.length} cards.`}
+        </p>
+
+        <div
+          ref={boardRef}
+          id="fw-panel"
+          role="tabpanel"
+          aria-labelledby={top === "critical" ? "tab-critical" : "tab-happy"}
+          onPointerDown={onPD} onPointerMove={onPM} onPointerUp={onPU} onPointerCancel={onPU}
+          style={{ overflow: "auto", border: `2px solid ${theme.border.default}`, borderRadius: 16, padding: 12, touchAction: "pan-x pan-y" }}
+        >
+          <div style={boardStyle}>
+            {groups.map((g) => {
+              const cards = CARDS.filter((cd) => cd.group === g.key && matches(cd));
+              if (cards.length === 0) return null;
+              const crit = g.top === "critical";
+              return (
+                <section key={g.key} aria-labelledby={"fw-" + g.key} className={g.key === "pinned" ? "fw-pinned" : crit ? "fw-critical" : ""} style={{ marginBottom: 28 }}>
+                  <h2 id={"fw-" + g.key} tabIndex={-1}
+                    style={{ fontSize: g.key === "pinned" ? 32 : 28, margin: "0 0 12px", padding: "10px 16px", borderRadius: 12, background: dark ? g.dark : g.light, color: dark ? "#FFFFFF" : "#111111", border: crit ? "6px solid #C62828" : `4px solid ${dark ? "#FFFFFF" : "#111111"}` }}>
+                    {g.key === "pinned" ? "★ " : ""}{g.name} ({cards.length})
+                    {q ? (crit ? " — Critical Emergency Events" : " — Happy Events") : ""}
+                  </h2>
+                  {g.key === "pinned" ? (
+                    <p style={{ margin: "0 0 12px", fontSize: 20 }}>The most important cards, always first, in this fixed order.</p>
+                  ) : null}
+                  {g.key === "friends" ? (
+                    <p style={{ margin: "0 0 12px", fontSize: 20 }}>Each friend is a card. Open it to see phrases about that friend. The “Add friend” cards are editable examples.</p>
+                  ) : null}
+                  <div className="fw-grid">
+                    {cards.map((cd) => {
+                      const isOpen = !!open[cd.id];
+                      const bg = groupColor(cd.group);
+                      return (
+                        <Fragmentish key={cd.id}>
+                          <div>
+                            <button
+                              type="button"
+                              className="fw-cardbtn"
+                              aria-expanded={isOpen}
+                              aria-controls={cd.id + "-detail"}
+                              aria-label={`${cd.label}${cd.placeholder ? ", editable example" : ""}. ${isOpen ? "Expanded" : "Collapsed"}. Press to ${isOpen ? "close" : "open"} the full phrase.`}
+                              onClick={() => setOpen({ ...open, [cd.id]: !isOpen })}
+                              style={{ background: bg, borderStyle: cd.placeholder ? "dashed" : "solid", boxShadow: isOpen ? `0 0 0 4px ${dark ? "#FFD400" : "#005FCC"}` : undefined }}
+                            >
+                              <span style={{ width: "72%", maxWidth: 120, aspectRatio: "1 / 1", display: "block" }}>
+                                <Cartoon name={cd.icon} />
+                              </span>
+                              <span style={{ fontSize: 24, fontWeight: 800, lineHeight: 1.15 }}>{cd.label}</span>
+                            </button>
+                          </div>
+                          {isOpen ? (
+                            <div id={cd.id + "-detail"} className="fw-detail" style={{ background: paper, color: ink }}>
+                              <h3 style={{ fontSize: 26, margin: "0 0 10px" }}>{cd.label}</h3>
+                              <p style={{ margin: "0 0 10px" }}><strong>Full phrase:</strong> {cd.phrase}</p>
+                              {cd.extra && cd.extra.length ? (
+                                <div style={{ margin: "0 0 10px" }}>
+                                  <strong>More phrases:</strong>
+                                  <ul style={{ margin: "4px 0 0", paddingLeft: 28 }}>
+                                    {cd.extra.map((x) => <li key={x}>{x}</li>)}
+                                  </ul>
+                                </div>
+                              ) : null}
+                              <p style={{ margin: "0 0 10px" }}><strong>Example learner sound:</strong> “{cd.sound}” <em>(example only; any steady sound the learner makes is fine)</em></p>
+                              <p style={{ margin: 0 }}><strong>Trainer note:</strong> {cd.note}</p>
+                            </div>
+                          ) : null}
+                        </Fragmentish>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </Page>
+  );
+}
+
+function Fragmentish({ children }: { children?: ReactNode }) {
+  return <>{children}</>;
+}
+
+
+</cursor_untrusted_data_1337>

@@ -1,0 +1,3077 @@
+[
+ [
+  "Talk",
+  "item 0",
+  "error: Locator.click: Timeout 3000ms exceeded."
+ ],
+ [
+  "Talk",
+  "\ud83d\udde3\ufe0f Talk",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83c\udfa8 Learn",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83e\udd95 Play",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udd12 Grown-ups",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83c\udd98 Needs",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "A+",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83c\udf19",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83c\udf43",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\u2212",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "+",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Reset",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83c\udfa4 Listen",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Talk",
+  "\ud83d\ude4b Movement",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Talk",
+  "\ud83c\udd98 One-button help",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Coat",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udd0a Speak",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Feet cold",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Wake up",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Breakfast",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Lunch",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Dinner",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Snack",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Brush teeth",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Wash hands",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Shoes",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Bed",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Blanket",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Quiet",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "More",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "All done",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Sit down",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "This one",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "That one",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Again",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Something else",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Don't want it",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "My turn",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Choose",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Not now",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "1 Go first",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Later",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Play ball",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Play",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "My toy",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Blocks",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Draw",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Music",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Dance",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Puzzle",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Bubbles",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Read a book",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Sing",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Game",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Coloring",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Hide and seek",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Fishing",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Walk",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Swimming",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Outside",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Park",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Playground",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Car ride",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Store",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Zoo",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Beach",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Library",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Picnic",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Bike ride",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Visit family",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Phone",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "TV",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Stay up late",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Dessert",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Hello",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Goodbye",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Thank you",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Please",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Yes",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "No",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "I love you",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Hug",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Come here",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "? How are you",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Happy",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Play together",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Jenny",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udde8\ufe0f Can Jenny come over?",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udde8\ufe0f Can we go play with Jenny?",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udde8\ufe0f I miss Jenny.",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Tom",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udccc Medication",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udccc 911 Call 911",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udcde Call 911",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udccc Call Mom",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\ud83d\udccc Dressing",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Pain",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\u26a1 Sharp",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "\u2601\ufe0f Dull",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Head",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Tummy",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Mouth",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Ear",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Chest",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Back",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Arm",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Leg",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Headache",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "z Tired",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Dizzy",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Tummy hurts",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Fever",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Don't touch me",
+  "clicked"
+ ],
+ [
+  "Talk",
+  "Safe place",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "item 0",
+  "error: Locator.click: Timeout 3000ms exceeded."
+ ],
+ [
+  "Learn",
+  "\ud83d\udde3\ufe0f Talk",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83c\udfa8 Learn",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83e\udd95 Play",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udd12 Grown-ups",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83c\udd98 Needs",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "A+",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\u2600\ufe0f",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83c\udf43",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\u2212",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "+",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Reset",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83c\udfa4 Listen",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Learn",
+  "\ud83d\ude4b Movement",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Learn",
+  "item 15",
+  "error: Page.fill: Timeout 30000ms exceeded."
+ ],
+ [
+  "Learn",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Coat",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udd0a Speak",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Feet cold",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Wake up",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Breakfast",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Lunch",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Dinner",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Snack",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Brush teeth",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Wash hands",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Shoes",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Bed",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Blanket",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Quiet",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "More",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "All done",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Sit down",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "item 37",
+  "error: Locator.click: Timeout 3000ms exceeded."
+ ],
+ [
+  "Learn",
+  "That one",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Again",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Something else",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Don't want it",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "My turn",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Choose",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Not now",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "1 Go first",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Later",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Play ball",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Play",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "My toy",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Blocks",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Draw",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Music",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Dance",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Puzzle",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Bubbles",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Read a book",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Sing",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Game",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Coloring",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Hide and seek",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Fishing",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Walk",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Swimming",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Outside",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Park",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Playground",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Car ride",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Store",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Zoo",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Beach",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Library",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Picnic",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Bike ride",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Visit family",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Phone",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "TV",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Stay up late",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Dessert",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Hello",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Goodbye",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Thank you",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Please",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Yes",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "No",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "I love you",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Hug",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Come here",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "? How are you",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Happy",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Play together",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Jenny",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udde8\ufe0f Can Jenny come over?",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udde8\ufe0f Can we go play with Jenny?",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udde8\ufe0f I miss Jenny.",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Tom",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udccc Medication",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udccc 911 Call 911",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udcde Call 911",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udccc Call Mom",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\ud83d\udccc Dressing",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Pain",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\u26a1 Sharp",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "\u2601\ufe0f Dull",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Head",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Tummy",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Mouth",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Ear",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Chest",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Back",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Arm",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Leg",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Headache",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "z Tired",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Dizzy",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Tummy hurts",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Fever",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Don't touch me",
+  "clicked"
+ ],
+ [
+  "Learn",
+  "Safe place",
+  "clicked"
+ ],
+ [
+  "Play",
+  "item 0",
+  "error: Locator.click: Timeout 3000ms exceeded."
+ ],
+ [
+  "Play",
+  "\ud83d\udde3\ufe0f Talk",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83c\udfa8 Learn",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83e\udd95 Play",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udd12 Grown-ups",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83c\udd98 Needs",
+  "clicked"
+ ],
+ [
+  "Play",
+  "A+",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83c\udf19",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83c\udf43",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\u2212",
+  "clicked"
+ ],
+ [
+  "Play",
+  "+",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Reset",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83c\udfa4 Listen",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Play",
+  "\ud83d\ude4b Movement",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Play",
+  "item 15",
+  "error: Page.fill: Timeout 30000ms exceeded."
+ ],
+ [
+  "Play",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Coat",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udd0a Speak",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Feet cold",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Wake up",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Breakfast",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Lunch",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Dinner",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Snack",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Brush teeth",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Wash hands",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Shoes",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Bed",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Blanket",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Quiet",
+  "clicked"
+ ],
+ [
+  "Play",
+  "More",
+  "clicked"
+ ],
+ [
+  "Play",
+  "All done",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Sit down",
+  "clicked"
+ ],
+ [
+  "Play",
+  "This one",
+  "clicked"
+ ],
+ [
+  "Play",
+  "That one",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Again",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Something else",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Don't want it",
+  "clicked"
+ ],
+ [
+  "Play",
+  "My turn",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Choose",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Not now",
+  "clicked"
+ ],
+ [
+  "Play",
+  "1 Go first",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Later",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Play ball",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Play",
+  "clicked"
+ ],
+ [
+  "Play",
+  "My toy",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Blocks",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Draw",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Music",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Dance",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Puzzle",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Bubbles",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Read a book",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Sing",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Game",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Coloring",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Hide and seek",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Fishing",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Walk",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Swimming",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Outside",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Park",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Playground",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Car ride",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Store",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Zoo",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Beach",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Library",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Picnic",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Bike ride",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Visit family",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Phone",
+  "clicked"
+ ],
+ [
+  "Play",
+  "TV",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Stay up late",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Dessert",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Hello",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Goodbye",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Thank you",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Please",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Yes",
+  "clicked"
+ ],
+ [
+  "Play",
+  "No",
+  "clicked"
+ ],
+ [
+  "Play",
+  "I love you",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Hug",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Come here",
+  "clicked"
+ ],
+ [
+  "Play",
+  "? How are you",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Happy",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Play together",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Jenny",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udde8\ufe0f Can Jenny come over?",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udde8\ufe0f Can we go play with Jenny?",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udde8\ufe0f I miss Jenny.",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Tom",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udccc Medication",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udccc 911 Call 911",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udcde Call 911",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udccc Call Mom",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udccc Dressing",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Pain",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\u26a1 Sharp",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\u2601\ufe0f Dull",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Head",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Tummy",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Mouth",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Ear",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Chest",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Back",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Arm",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Leg",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Headache",
+  "clicked"
+ ],
+ [
+  "Play",
+  "z Tired",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Dizzy",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Tummy hurts",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Fever",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Don't touch me",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Safe place",
+  "clicked"
+ ],
+ [
+  "Play",
+  "Made by The Very Best Company",
+  "checked href: https://theverybestcompany.com"
+ ],
+ [
+  "Play",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Play",
+  "\ud83d\udd01 Say it again",
+  "clicked"
+ ],
+ [
+  "Help",
+  "item 0",
+  "error: Locator.click: Timeout 3000ms exceeded."
+ ],
+ [
+  "Help",
+  "\ud83d\udde3\ufe0f Talk",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83c\udfa8 Learn",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83e\udd95 Play",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udd12 Grown-ups",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83c\udd98 Needs",
+  "clicked"
+ ],
+ [
+  "Help",
+  "A+",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\u2600\ufe0f",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83c\udf43",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\u2212",
+  "clicked"
+ ],
+ [
+  "Help",
+  "+",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Reset",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83c\udfa4 Listen",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Help",
+  "\ud83d\ude4b Movement",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Help",
+  "item 15",
+  "error: Page.fill: Timeout 30000ms exceeded."
+ ],
+ [
+  "Help",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Coat",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udd0a Speak",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Feet cold",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Wake up",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Breakfast",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Lunch",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Dinner",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Snack",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Brush teeth",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Wash hands",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Shoes",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Bed",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Blanket",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Quiet",
+  "clicked"
+ ],
+ [
+  "Help",
+  "More",
+  "clicked"
+ ],
+ [
+  "Help",
+  "All done",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Sit down",
+  "clicked"
+ ],
+ [
+  "Help",
+  "item 37",
+  "error: Locator.click: Timeout 3000ms exceeded."
+ ],
+ [
+  "Help",
+  "That one",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Again",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Something else",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Don't want it",
+  "clicked"
+ ],
+ [
+  "Help",
+  "My turn",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Choose",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Not now",
+  "clicked"
+ ],
+ [
+  "Help",
+  "1 Go first",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Later",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Play ball",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Play",
+  "clicked"
+ ],
+ [
+  "Help",
+  "My toy",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Blocks",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Draw",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Music",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Dance",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Puzzle",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Bubbles",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Read a book",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Sing",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Game",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Coloring",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Hide and seek",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Fishing",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Walk",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Swimming",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Outside",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Park",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Playground",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Car ride",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Store",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Zoo",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Beach",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Library",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Picnic",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Bike ride",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Visit family",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Phone",
+  "clicked"
+ ],
+ [
+  "Help",
+  "TV",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Stay up late",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Dessert",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Hello",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Goodbye",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Thank you",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Please",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Yes",
+  "clicked"
+ ],
+ [
+  "Help",
+  "No",
+  "clicked"
+ ],
+ [
+  "Help",
+  "I love you",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Hug",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Come here",
+  "clicked"
+ ],
+ [
+  "Help",
+  "? How are you",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Happy",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Play together",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Jenny",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udde8\ufe0f Can Jenny come over?",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udde8\ufe0f Can we go play with Jenny?",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udde8\ufe0f I miss Jenny.",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Tom",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udccc Medication",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udccc 911 Call 911",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udcde Call 911",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udccc Call Mom",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udccc Dressing",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Pain",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\u26a1 Sharp",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\u2601\ufe0f Dull",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Head",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Tummy",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Mouth",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Ear",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Chest",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Back",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Arm",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Leg",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Headache",
+  "clicked"
+ ],
+ [
+  "Help",
+  "z Tired",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Dizzy",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Tummy hurts",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Fever",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Don't touch me",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Safe place",
+  "clicked"
+ ],
+ [
+  "Help",
+  "Made by The Very Best Company",
+  "checked href: https://theverybestcompany.com"
+ ],
+ [
+  "Help",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Help",
+  "\ud83d\udd01 Say it again",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "item 0",
+  "error: Locator.click: Timeout 3000ms exceeded."
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udde3\ufe0f Talk",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83c\udfa8 Learn",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83e\udd95 Play",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udd12 Grown-ups",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83c\udd98 Needs",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "A+",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83c\udf19",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83c\udf43",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\u2212",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "+",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Reset",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83c\udfa4 Listen",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\ude4b Movement",
+  "skipped (mic/camera/destructive/external)"
+ ],
+ [
+  "Grown-ups",
+  "item 15",
+  "error: Page.fill: Timeout 30000ms exceeded."
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Coat",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udd0a Speak",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Feet cold",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Wake up",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Breakfast",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Lunch",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Dinner",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Snack",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Brush teeth",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Wash hands",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Shoes",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Bed",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Blanket",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Quiet",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "More",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "All done",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Sit down",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "This one",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "That one",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Again",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Something else",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Don't want it",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "My turn",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Choose",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Not now",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "1 Go first",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Later",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Play ball",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Play",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "My toy",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Blocks",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Draw",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Music",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Dance",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Puzzle",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Bubbles",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Read a book",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Sing",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Game",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Coloring",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Hide and seek",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Fishing",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Walk",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Swimming",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Outside",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Park",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Playground",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Car ride",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Store",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Zoo",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Beach",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Library",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Picnic",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Bike ride",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Visit family",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Phone",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "TV",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Stay up late",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Dessert",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Hello",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Goodbye",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Thank you",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Please",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Yes",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "No",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "I love you",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Hug",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Come here",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "? How are you",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Happy",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Play together",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Jenny",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udde8\ufe0f Can Jenny come over?",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udde8\ufe0f Can we go play with Jenny?",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udde8\ufe0f I miss Jenny.",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Tom",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Add friend",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udd0a How it works",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udccc Medication",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udccc 911 Call 911",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udcde Call 911",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udccc Call Mom",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udccc Dressing",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Pain",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\u26a1 Sharp",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\u2601\ufe0f Dull",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Head",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Tummy",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Mouth",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Ear",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Chest",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Back",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Arm",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Leg",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Headache",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "z Tired",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Dizzy",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Tummy hurts",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Fever",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Don't touch me",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Safe place",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "Made by The Very Best Company",
+  "checked href: https://theverybestcompany.com"
+ ],
+ [
+  "Grown-ups",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Grown-ups",
+  "\ud83d\udd01 Say it again",
+  "clicked"
+ ],
+ [
+  "Download page",
+  "\u2b07\ufe0f Download free app (ZIP, works offline",
+  "checked href: talk-offline.zip"
+ ],
+ [
+  "Download page",
+  "\u25b6\ufe0f Open the app now / Install to home sc",
+  "clicked"
+ ],
+ [
+  "Download page",
+  "\ud83c\udfa8 Learn",
+  "clicked"
+ ],
+ [
+  "Download page",
+  "\ud83e\udd95 Play",
+  "clicked"
+ ],
+ [
+  "Download page",
+  "\u2753 Help",
+  "clicked"
+ ],
+ [
+  "Download page",
+  "\ud83d\udd12 Grown-ups",
+  "clicked"
+ ]
+]

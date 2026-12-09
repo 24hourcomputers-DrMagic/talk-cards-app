@@ -1,0 +1,117 @@
+[
+ {
+  "test": "camera pack loads locally and camera starts (moveA)",
+  "pass": true,
+  "detail": "None"
+ },
+ {
+  "test": "camera indicator shown while camera is on",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "pose landmarks detected on the fake camera (moveA)",
+  "pass": true,
+  "detail": "29/30"
+ },
+ {
+  "test": "recorded 3 examples of moveA for \"walk\"",
+  "pass": true,
+  "detail": "\u2705 Saved. 3 examples."
+ },
+ {
+  "test": "stored examples are labelled \"walk\" only for this clip (moveA)",
+  "pass": true,
+  "detail": "['walk:82:trainer', 'walk:87:trainer', 'walk:80:trainer']"
+ },
+ {
+  "test": "only landmark features stored (no video/image data)",
+  "pass": true,
+  "detail": "['id,len,seq,source,t,target']"
+ },
+ {
+  "test": "camera pack loads locally and camera starts (moveB)",
+  "pass": true,
+  "detail": "None"
+ },
+ {
+  "test": "camera indicator shown while camera is on",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "pose landmarks detected on the fake camera (moveB)",
+  "pass": true,
+  "detail": "4/4"
+ },
+ {
+  "test": "recorded 3 examples of moveB for \"hug\"",
+  "pass": true,
+  "detail": "\u2705 Saved. 3 examples."
+ },
+ {
+  "test": "stored examples are labelled \"hug\" only for this clip (moveB)",
+  "pass": true,
+  "detail": "['walk:82:trainer', 'walk:87:trainer', 'walk:80:trainer', 'hug:7:trainer', 'hug:12:trainer', 'hug:10:trainer']"
+ },
+ {
+  "test": "only landmark features stored (no video/image data)",
+  "pass": true,
+  "detail": "['id,len,seq,source,t,target']"
+ },
+ {
+  "test": "movement toggle turns camera on with indicator (moveA)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "recognise moveA (exception)",
+  "pass": false,
+  "detail": "NameError(\"name 'Counter' is not defined\")"
+ },
+ {
+  "test": "movement toggle turns camera on with indicator (moveB)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "recognise moveB (exception)",
+  "pass": false,
+  "detail": "NameError(\"name 'Counter' is not defined\")"
+ },
+ {
+  "test": "movement toggle turns camera on with indicator (still)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "still video: \"no movement\" rejection (no card fired)",
+  "pass": true,
+  "detail": "{'matches': [], 'scores': [], 'thresholds': {'walk': 2.6584944753525073, 'hug': 2.817915027781549}}"
+ },
+ {
+  "test": "no JS errors (still)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "movement off stops the camera and hides indicator",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "movement-triggered Call 911 still needs the second tap",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "camera pack cached for offline after first use",
+  "pass": true,
+  "detail": "5"
+ },
+ {
+  "test": "OFFLINE: camera pack loads from cache and movement still recognised",
+  "pass": false,
+  "detail": "(None, ['hug', 'hug', 'hug', 'hug'])"
+ }
+]

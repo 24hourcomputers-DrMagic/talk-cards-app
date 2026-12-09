@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Talk Cards: free, works without internet</title>
+<meta name="description" content="Talk Cards: a free, offline communication app designed to understand anyone who has a hard time communicating.">
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+  :root { --fg: #141414; --bg: #FFF6E0; --red: #B71C1C; --green: #1B5E20; --blue: #0D47A1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 20px; line-height: 1.5; color: var(--fg); background: var(--bg); }
+  a { color: var(--blue); }
+  :focus-visible { outline: 4px solid #6A1B9A; outline-offset: 3px; }
+  header { background: linear-gradient(135deg, #FFE082, #FF8A65 60%, #E53935); padding: 1.2em 1em 1.6em; text-align: center; border-bottom: 5px solid var(--fg); }
+  h1 { font-size: 2.6em; margin: .2em 0 .1em; }
+  .free { display: inline-block; background: var(--green); color: #fff; font-weight: 900; font-size: 1.5em; padding: .15em .8em; border-radius: 99px; transform: rotate(-3deg); border: 4px solid var(--fg); }
+  .offline { display: inline-block; background: #0D47A1; color: #fff; font-weight: 900; font-size: 1.15em; padding: .2em .8em; border-radius: 99px; border: 4px solid var(--fg); margin: .3em; }
+  .tag { font-size: 1.6em; font-weight: 900; margin: .4em auto .1em; max-width: 24em; line-height: 1.2; }
+  .kicker { display: inline-block; font-size: 1.9em; font-weight: 900; color: var(--red); background: #FFEB3B; padding: .05em .5em; border-radius: 12px; transform: rotate(-2deg); box-shadow: 5px 5px 0 var(--fg); margin: .2em 0 .5em; }
+  .tag2 { font-size: 1.2em; font-weight: 800; }
+  main { max-width: 52em; margin: 0 auto; padding: 1em; }
+  section { background: #fff; border: 4px solid var(--fg); border-radius: 22px; padding: .8em 1.1em; margin: 1em 0; }
+  h2 { font-size: 1.5em; margin: .3em 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: .6em; justify-content: center; margin: 1em 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 72px; padding: .3em 1.1em; font-size: 1.15em; font-weight: 900; border: 4px solid var(--fg); border-radius: 18px; text-decoration: none; cursor: pointer; font-family: inherit; }
+  .dl { background: var(--green); color: #fff; } .open { background: #0D47A1; color: #fff; } .listen { background: #fff; color: var(--fg); }
+  .mascot { width: 100%; max-width: 720px; border: 4px solid var(--fg); border-radius: 18px; display: block; margin: 0 auto; }
+  ul { padding-left: 1.2em; } li { margin: .3em 0; }
+  .brand { text-align: center; }
+  .small { font-size: .85em; }
+  #cap { position: fixed; left: 50%; transform: translateX(-50%); bottom: 1em; background: #000; color: #fff; border: 3px solid #FFEB3B; border-radius: 14px; padding: .4em .8em; font-weight: 800; max-width: 92vw; display: none; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .free, .kicker { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="free">100% FREE</p>
+  <h1>Talk Cards</h1>
+  <p class="tag">Designed to understand anyone who has a hard time communicating</p>
+  <p class="kicker">Coming to a disability near you.</p>
+  <p class="tag2">Making a small difference one click at a time</p>
+  <p><span class="offline">📴 WORKS WITHOUT INTERNET / OFFLINE</span></p>
+  <div class="btns">
+    <a class="btn dl" id="dl-zip" href="talk-offline.zip" download>⬇️ Download free app (ZIP, works offline)</a>
+    <a class="btn open" id="open-app" href="../index.html">▶️ Open the app now / Install to home screen</a>
+    <button type="button" class="btn listen" id="listen">🔊 Listen to this page</button>
+  </div>
+  <p class="small" id="zip-size">ZIP size: <span id="zipsz">about 13 MB</span></p>
+</header>
+<main>
+  <img class="mascot" src="mascot.jpg" width="720" height="405" alt="Hand-drawn sketch of the superhero mascot: a smiling boy in a blue suit with a red cape and a yellow star. In three poses he waves hello, points at a big colourful picture-card board, and gives a thumbs up.">
+
+  <section aria-labelledby="h-what">
+    <h2 id="h-what">What it's for</h2>
+    <p>Talk Cards is a <b>free communication tool</b>. It trains non-verbal people to say what they need and want. That includes young disabled children from about <b>18 months</b>.</p>
+    <p>It uses <b>picture cards and sound cards</b>. A <b>trainer</b> (a parent, carer or teacher) guides the learning. <b>Basic needs come first</b>: medicine, bathroom, help, doctor, pain, thirsty, hungry and tired.</p>
+  </section>
+
+  <section aria-labelledby="h-how">
+    <h2 id="h-how">How it works</h2>
+    <ul>
+      <li><b>Three columns:</b> Everyday, Happy Times, and Important &amp; Emergency.</li>
+      <li><b>Tiny cartoon cards</b> with the word underneath. Tap a card and it speaks, then opens to show the full sentence and a note for the trainer.</li>
+      <li><b>Pinch and zoom</b> to make cards bigger. There are big + and − buttons too.</li>
+      <li><b>Audio instructions throughout</b>, with captions on screen.</li>
+      <li><b>Contact buttons</b> like Call Mom and Call 911 need <b>two taps</b>, so they don't happen by mistake.</li>
+      <li>A <b>colour-mixing game</b>: blue plus yellow makes green, with a chime and a swirl.</li>
+      <li><b>Badge rewards</b>: a Science Award and 20 Kindness Tokens. The badge system is built in. The award-animation slots are ready for Dr. Magic's existing animations, which are not in this version yet, so a picture and words show for now.</li>
+      <li><b>Two reading levels</b>: big pictures and colours for kids, and full details for grown-ups.</li>
+      <li>Also: train the learner's own sounds, a Dino game, a superhero avatar with a hero voice, switch and eye-gaze options, and a caregiver view.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-safe">
+    <h2 id="h-safe">Safe and private</h2>
+    <ul>
+      <li>✅ <b>No accounts.</b></li>
+      <li>✅ <b>No tracking.</b></li>
+      <li>✅ <b>No data leaves the device.</b> Sounds, movements, friends and settings stay on it.</li>
+      <li>✅ <b>Fully offline</b> after download.</li>
+    </ul>
+    <p class="small">The app does not replace emergency services. In a real emergency, use your phone's own emergency dialer.</p>
+  </section>
+
+  <section aria-labelledby="h-install">
+    <h2 id="h-install">How to install</h2>
+    <p><b>On a phone or tablet</b></p>
+    <ol>
+      <li>Press <b>Open the app now</b>.</li>
+      <li>Android: open the browser menu (⋮) and choose <b>Add to Home screen</b> or <b>Install app</b>.</li>
+      <li>iPhone or iPad: press <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>.</li>
+      <li>Open it once while online. After that it works without internet.</li>
+    </ol>
+    <p><b>On a computer</b></p>
+    <ol>
+      <li>Press <b>Download free app (ZIP)</b>.</li>
+      <li>Unzip the file (right-click → Extract all).</li>
+      <li>Open the folder and double-click <b>index.html</b>.</li>
+      <li>Or open the app in Chrome or Edge and press the install icon in the address bar.</li>
+    </ol>
+    <p class="small">The camera features (movement, eye gaze, blinks) need the app opened from its web address or installed, not from the unzipped file.</p>
+  </section>
+
+  <section class="brand" aria-labelledby="h-brand">
+    <h2 id="h-brand">Brought to you by The Very Best Company</h2>
+    <p><b>We're trying to do things that help the world.</b></p>
+    <p><b>Making a small difference one click at a time.</b></p>
+    <p><a href="https://theverybestcompany.com" target="_blank" rel="noopener">Made by The Very Best Company</a></p>
+  </section>
+  <div class="btns">
+    <a class="btn dl" href="talk-offline.zip" download>⬇️ Download free app (ZIP, works offline)</a>
+    <a class="btn open" href="../index.html">▶️ Open the app now</a>
+  </div>
+</main>
+<div id="cap" role="status" aria-live="polite"></div>
+<script src="download-meta.js"></script>
+<script>
+(function () {
+  var TEXT = document.querySelector('main').innerText;
+  var a = new Audio('../audio/download-page.mp3'), btn = document.getElementById('listen'), cap = document.getElementById('cap');
+  if (window.TALK_DL && window.TALK_DL.zipMB) document.getElementById('zipsz').textContent = window.TALK_DL.zipMB + ' MB';
+  btn.addEventListener('click', function () {
+    if (!a.paused) { a.pause(); btn.textContent = '🔊 Listen to this page'; return; }
+    cap.style.display = 'block'; cap.textContent = 'Talk Cards. A free app. Designed to understand anyone who has a hard time communicating. Coming to a disability near you.';
+    btn.textContent = '⏸ Stop listening';
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {
+      if (window.speechSynthesis) { var u = new SpeechSynthesisUtterance('Talk Cards. ' + TEXT); speechSynthesis.speak(u); }
+    });
+  });
+  a.addEventListener('ended', function () { btn.textContent = '🔊 Listen to this page'; cap.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>

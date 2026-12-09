@@ -1,0 +1,22 @@
+[
+ {
+  "test": "click audit: 590 controls clicked across Talk/Learn/Play/Help/Grown-ups/Download",
+  "pass": true,
+  "detail": "590"
+ },
+ {
+  "test": "click audit: no control threw an interaction error",
+  "pass": false,
+  "detail": "[['Talk', 'item 0', 'error: Locator.click: Timeout 3000ms exceeded.'], ['Learn', 'item 0', 'error: Locator.click: Timeout 3000ms exceeded.'], ['Learn', 'item 15', 'error: Page.fill: Timeout 30000ms exceeded.'], ['Learn', 'item 37', 'error: Locator.click: Timeout 3000ms exceeded.'], ['Play', 'item 0'"
+ },
+ {
+  "test": "click audit: no JS errors",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "click audit: no external requests",
+  "pass": true,
+  "detail": "[]"
+ }
+]

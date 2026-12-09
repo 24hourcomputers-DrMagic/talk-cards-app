@@ -1,0 +1,189 @@
+{
+ "moveA-timeline": [
+  [
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ]
+ ],
+ "moveA": {
+  "matches": [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  "scores": [
+   [
+    "hug",
+    1.95
+   ]
+  ],
+  "thresholds": {
+   "walk": 2.6584944753525073,
+   "hug": 2.817915027781549
+  }
+ },
+ "moveB-timeline": [
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ]
+ ],
+ "moveB": {
+  "matches": [
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug",
+   "hug"
+  ],
+  "scores": [
+   [
+    "hug",
+    1.84
+   ],
+   [
+    "walk",
+    2.46
+   ]
+  ],
+  "thresholds": {
+   "walk": 2.6584944753525073,
+   "hug": 2.817915027781549
+  }
+ },
+ "still-timeline": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "still": {
+  "matches": [],
+  "scores": [],
+  "thresholds": {
+   "walk": 2.6584944753525073,
+   "hug": 2.817915027781549
+  }
+ }
+}

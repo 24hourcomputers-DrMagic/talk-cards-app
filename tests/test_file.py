@@ -1,0 +1,25 @@
+import sys; sys.path.insert(0,'/workspace/talk-app/tests')
+from common import *
+from playwright.sync_api import sync_playwright
+R=Results('file')
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=CHROME, args=['--autoplay-policy=no-user-gesture-required'])
+    ctx=b.new_context(viewport={'width':1366,'height':900}); ctx.add_init_script(SKIP_WELCOME)
+    pg=ctx.new_page(); errs=[]; net=[]
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('request', lambda r: net.append(r.url) if not r.url.startswith('file:') and not r.url.startswith('data:') and not r.url.startswith('blob:') else None)
+    pg.goto('file:///tmp/ziptest/talk-cards/index.html'); wait_ready(pg)
+    R.check('file:// ZIP: app opens from the unzipped folder, 100 cards', pg.locator('#board .card').count()==100)
+    pg.locator('.card[data-id=walk]').click(); pg.wait_for_timeout(900)
+    a=pg.evaluate('({t:Talk.player.currentTime, src:Talk.player.src.slice(-20), err:Talk.player.error&&Talk.player.error.code})')
+    R.check('file:// ZIP: tap expands and plays the MP3', pg.locator('.card[data-id=walk]').get_attribute('aria-expanded')=='true' and a['t']>0 and not a['err'], a)
+    pg.click('#zoom-in'); R.check('file:// ZIP: zoom', pg.locator('#zoom-level').inner_text()=='120%')
+    pg.click('#help-pin'); pg.wait_for_timeout(300); R.check('file:// ZIP: help guide', pg.locator('#screen-help').is_visible())
+    pg.click('.navbtn[data-screen=learn]'); pg.click('.blob.blue'); pg.click('.blob.yellow'); pg.wait_for_timeout(1400)
+    R.check('file:// ZIP: colour mixing', pg.locator('#mix-box .made').count()==1)
+    R.check('file:// ZIP: service workers not used on file:// (app detects file protocol)', pg.evaluate("location.protocol === 'file:' && Talk.isFile === true"))
+    R.check('file:// ZIP: no network requests', not net, net[:3])
+    R.check('file:// ZIP: no JS errors', not errs, errs[:3])
+    pg.screenshot(path=SHOTS+'/95-file-zip.png')
+    b.close()
+R.save()

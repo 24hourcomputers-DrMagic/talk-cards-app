@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talk Cards: free picture and sound cards for people who find talking hard</title>
+<meta name="description" content="Talk Cards is a free, offline app designed to understand anyone who has a hard time communicating. Brought to you by The Very Best Company.">
+<meta name="theme-color" content="#E53935">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the cards</a>
+<div id="flash" class="flash" aria-hidden="true"><div class="pulseicon">🔔</div></div>
+
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">💬</span><span class="appname">Talk Cards</span><span class="free-chip">Free app</span></div>
+  <nav class="mainnav" aria-label="Main">
+    <button type="button" data-screen="talk" class="navbtn" aria-current="page">🗣️ <span>Talk</span></button>
+    <button type="button" data-screen="learn" class="navbtn">🎨 <span>Learn</span></button>
+    <button type="button" data-screen="play" class="navbtn">🦕 <span>Play</span></button>
+    <button type="button" data-screen="help" class="navbtn">❓ <span>Help</span></button>
+    <button type="button" data-screen="grownups" class="navbtn">🔒 <span>Grown-ups</span></button>
+  </nav>
+  <div class="quick">
+    <button type="button" id="sos-btn" class="sos" aria-label="Needs and emergency cards">🆘 <span>Needs</span></button>
+    <button type="button" id="large-btn" class="qbtn" aria-pressed="false" aria-label="Large text">A+</button>
+    <button type="button" id="theme-btn" class="qbtn" aria-label="Dark mode" aria-pressed="false">🌙</button>
+    <button type="button" id="calm-btn" class="qbtn" aria-label="Calm mode: no animations or effect sounds" aria-pressed="false">🍃</button>
+  </div>
+</header>
+<div id="cam-indicator" class="cam-indicator" hidden role="status">🔴 Camera on (nothing is saved or sent)</div>
+
+<main id="main" tabindex="-1">
+  <!-- TALK -->
+  <section id="screen-talk" class="screen active" aria-label="Talk">
+    <div class="toolbar">
+      <div class="zoom" role="group" aria-label="Card size">
+        <button type="button" id="zoom-out" class="zbtn" aria-label="Make cards smaller">−</button>
+        <output id="zoom-level" aria-live="polite">100%</output>
+        <button type="button" id="zoom-in" class="zbtn" aria-label="Make cards bigger">+</button>
+        <button type="button" id="zoom-reset" class="zbtn small" aria-label="Reset card size">Reset</button>
+      </div>
+      <button type="button" id="listen-btn" class="tool">🎤 Listen</button>
+      <button type="button" id="move-btn" class="tool" aria-pressed="false">🙋 Movement</button>
+      <button type="button" id="onebutton-btn" class="tool sosmode">🆘 One-button help</button>
+    </div>
+    <div id="guess" class="guess" hidden aria-live="polite"></div>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Columns">
+      <button type="button" role="tab" data-tab="everyday" aria-controls="col-everyday">🏠 Everyday</button>
+      <button type="button" role="tab" data-tab="happy" aria-controls="col-happy">🎈 Happy Times</button>
+      <button type="button" role="tab" data-tab="important" aria-controls="col-important">🆘 Important</button>
+    </div>
+    <div id="board" class="board"></div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="screen-learn" class="screen" aria-label="Learn" hidden>
+    <div class="screenhead"><h2>🎨 Learn</h2><button type="button" class="howbtn" data-narr="how-learn">🔊 How it works</button></div>
+    <div class="panel">
+      <h3>Color mixing</h3>
+      <p class="kid">Touch two colors. Watch them mix!</p>
+      <div class="mix" id="mix">
+        <div class="mixrow">
+          <button type="button" class="blob red" data-color="red" aria-label="Red">Red</button>
+          <span class="plus" id="mix-plus" aria-hidden="true">＋</span>
+          <button type="button" class="blob yellow" data-color="yellow" aria-label="Yellow">Yellow</button>
+          <button type="button" class="blob blue" data-color="blue" aria-label="Blue">Blue</button>
+        </div>
+        <div class="blend" id="mix-blend" aria-live="polite"></div>
+        <div class="mixbox" id="mix-box" aria-label="My colors box"><span class="boxlabel">📦 My colors</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Numbers 1 to 20</h3>
+      <div class="numgrid" id="numgrid"></div>
+    </div>
+    <div class="panel">
+      <h3>Number reader</h3>
+      <p class="kid">Type a number. I will read it.</p>
+      <form id="numform" class="numform"><label for="numin">Number</label><input id="numin" inputmode="numeric" autocomplete="off" placeholder="621"><button type="submit" class="big">🔊 Read it</button></form>
+      <p id="numout" class="numout" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen" aria-label="Play" hidden>
+    <div class="screenhead"><h2>🦕 Play</h2></div>
+    <div class="playtabs" role="group" aria-label="Games">
+      <button type="button" class="big" data-play="dino">🦕 Dino game</button>
+      <button type="button" class="big" data-play="hero">🦸 My hero</button>
+      <button type="button" class="big" data-play="rewards">🏅 Badges</button>
+    </div>
+    <div id="play-dino" class="panel playpanel"></div>
+    <div id="play-hero" class="panel playpanel" hidden></div>
+    <div id="play-rewards" class="panel playpanel" hidden></div>
+  </section>
+
+  <!-- HELP -->
+  <section id="screen-help" class="screen" aria-label="Help" hidden>
+    <div class="screenhead"><h2>❓ Help</h2></div>
+    <div class="helptop">
+      <button type="button" class="big" id="help-video">▶️ Welcome video</button>
+      <button type="button" class="big" id="help-tour">🎬 Full tour</button>
+      <button type="button" class="big" id="help-lessons">🧑‍🍼 Caregiver lessons</button>
+      <button type="button" class="big" data-narr="help-intro">🔊 Listen</button>
+      <a class="big dl" id="help-download" href="download/talk-offline.zip" download>⬇️ Download free app (works offline)</a>
+      <a class="big" href="download/index.html">📄 Download page</a>
+    </div>
+    <div id="guide" class="guide"></div>
+  </section>
+
+  <!-- GROWN-UPS -->
+  <section id="screen-grownups" class="screen" aria-label="Grown-ups" hidden>
+    <div class="screenhead"><h2>🔒 Grown-ups</h2></div>
+    <div id="grownups" class="grownups"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Free app</span> · <span>Brought to you by The Very Best Company</span> · <span>Making a small difference one click at a time</span> ·
+  <a href="https://theverybestcompany.com" target="_blank" rel="noopener">Made by The Very Best Company</a>
+</footer>
+
+<button type="button" id="help-pin" class="help-pin" aria-label="Help and instructions">❓<span>Help</span></button>
+<div id="capbox"><div id="captions" class="captions" role="status" aria-live="polite"></div><button type="button" id="cap-replay" class="capreplay" hidden aria-label="Say it again">🔁 <span>Say it again</span></button></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Two-tap call confirm -->
+<div id="confirm" class="overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="dialog confirmbox">
+    <h2 id="confirm-title">Call?</h2>
+    <p class="kid">Tap ✅ to call. Tap ❌ to stop.</p>
+    <div class="btnrow">
+      <a id="confirm-yes" class="huge yes" href="tel:911">✅ Yes, call</a>
+      <button type="button" id="confirm-no" class="huge no">❌ No</button>
+    </div>
+    <p>Stops by itself in <b id="confirm-count">5</b> seconds.</p>
+    <p class="demo-note">This is a demo. The second tap opens your phone's dialer. In a real emergency, use your phone's own emergency dialer.</p>
+  </div>
+</div>
+
+<!-- Welcome (first screen) -->
+<div id="welcome" class="overlay welcome" hidden role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+  <div class="dialog welcomebox">
+    <div class="free-badge">100% FREE</div>
+    <h1 id="welcome-title">Talk Cards</h1>
+    <p class="tagline big-tag">Designed to understand anyone who has a hard time communicating</p>
+    <p class="kicker adult-only">Coming to a disability near you.</p>
+    <p class="tagline">Making a small difference one click at a time</p>
+    <div class="welcome-cards" aria-hidden="true"><span>💧</span><span>🍽️</span><span>🆘</span><span>🎈</span><span>🏠</span></div>
+    <p class="kid">Free app. Works without the internet.</p>
+    <button type="button" id="welcome-start" class="huge go">▶️ Start</button>
+    <a class="big dl" href="download/talk-offline.zip" download>⬇️ Download free app (works offline)</a>
+    <div class="brandbox">
+      <p><b>Brought to you by The Very Best Company</b></p>
+      <p>We're trying to do things that help the world.</p>
+      <p><a href="https://theverybestcompany.com" target="_blank" rel="noopener">Made by The Very Best Company</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Video-style player: welcome video, tour, lessons -->
+<div id="player" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="player-title">
+  <div class="dialog playerbox">
+    <h2 id="player-title">Welcome</h2>
+    <div id="stage" class="stage" aria-hidden="true"></div>
+    <p id="player-cap" class="playercap" aria-live="polite"></p>
+    <div id="chapters" class="chapters"></div>
+    <div class="btnrow controls">
+      <button type="button" id="pl-play" class="big">⏸ Pause</button>
+      <button type="button" id="pl-replay" class="big">🔁 Replay</button>
+      <button type="button" id="pl-skip" class="big">⏭ Skip</button>
+      <button type="button" id="pl-close" class="big">✖ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Step-by-step lesson -->
+<div id="lesson" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lesson-title">
+  <div class="dialog lessonbox">
+    <h2 id="lesson-title">Lesson</h2>
+    <p id="lesson-progress" class="progress">Step 1 of 4</p>
+    <div id="lesson-pic" class="lessonpic" aria-hidden="true">⚙️</div>
+    <p id="lesson-text" class="lessontext" aria-live="polite"></p>
+    <div class="btnrow">
+      <button type="button" id="ls-back" class="big">⬅️ Back</button>
+      <button type="button" id="ls-again" class="big">🔁 Say it again</button>
+      <button type="button" id="ls-show" class="big">👀 Show me</button>
+      <button type="button" id="ls-next" class="huge go">Next ➡️</button>
+    </div>
+    <button type="button" id="ls-close" class="small">✖ Close lessons</button>
+  </div>
+</div>
+
+<!-- First-run setup -->
+<div id="setup" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="setup-title">
+  <div class="dialog setupbox"><h2 id="setup-title">Let's set up</h2><div id="setup-body"></div></div>
+</div>
+
+<!-- PIN pad -->
+<div id="pin" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pin-title">
+  <div class="dialog pinbox">
+    <h2 id="pin-title">Grown-ups only</h2>
+    <p>Type the PIN. (The first PIN is 1234. Change it in Grown-ups.)</p>
+    <input id="pin-in" type="password" inputmode="numeric" maxlength="8" aria-label="PIN" autocomplete="off">
+    <div class="btnrow"><button type="button" id="pin-ok" class="big go">OK</button><button type="button" id="pin-cancel" class="big">Cancel</button></div>
+    <p id="pin-msg" class="err" aria-live="assertive"></p>
+  </div>
+</div>
+
+<!-- Badge / reward modal -->
+<div id="reward" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="reward-title">
+  <div class="dialog rewardbox">
+    <h2 id="reward-title">You did it!</h2>
+    <div id="reward-media" class="rewardmedia"></div>
+    <p id="reward-text" class="kid"></p>
+    <button type="button" id="reward-close" class="huge go">✖ Close</button>
+  </div>
+</div>
+
+<!-- One-button emergency mode -->
+<div id="onebutton" class="overlay onebutton" hidden role="dialog" aria-modal="true" aria-label="One-button help">
+  <button type="button" id="ob-help" class="obhelp">🆘<br>HELP</button>
+  <button type="button" id="ob-exit" class="big">Exit one-button mode</button>
+</div>
+
+<!-- Caregiver panel (same device) -->
+<aside id="caregiver" class="caregiver" hidden aria-label="Caregiver view"></aside>
+
+<!-- Gaze / dwell pointer -->
+<div id="gaze-dot" class="gaze-dot" hidden aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="ring-bg"/><circle cx="20" cy="20" r="16" class="ring" id="dwell-ring"/></svg></div>
+<video id="cam-video" class="cam-video" playsinline muted hidden></video>
+
+<script src="data.js"></script>
+<script src="audio-index.js"></script>
+<script src="media-index.js"></script>
+<script src="numbers.js"></script>
+<script src="help-content.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/core.js"></script>
+<script src="js/board.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/access.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

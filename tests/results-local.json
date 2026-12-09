@@ -1,0 +1,62 @@
+[
+ {
+  "test": "hearing: visual alert pulses a big icon with the edge flash",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "hearing: pulsing is a real animation when motion is allowed",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "Calm mode: no pulsing/flashing animation",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "\"Say it again\" button appears with captions",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "\"Say it again\" replays the last phrase",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "sign-language slots exist for core cards, none faked",
+  "pass": true,
+  "detail": "[31, 0]"
+ },
+ {
+  "test": "elderly tier: setup choice turns on larger text, slower speech, simple menus, warm colours",
+  "pass": true,
+  "detail": "{'large': True, 'warm': True, 'simple': True, 'rate': 0.85, 'zoom': 1.3}"
+ },
+ {
+  "test": "simple menus hide Learn and Play but keep Talk and Help",
+  "pass": true,
+  "detail": "{'learn': False, 'play': False, 'talk': True, 'help': True}"
+ },
+ {
+  "test": "elderly parts toggle independently",
+  "pass": true,
+  "detail": "[False, False, False]"
+ },
+ {
+  "test": "slower speech setting applies to card MP3",
+  "pass": true,
+  "detail": "0.7"
+ },
+ {
+  "test": "no JS errors (hearing/elderly)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "zero requests to other domains (20 requests logged)",
+  "pass": true,
+  "detail": "[]"
+ }
+]

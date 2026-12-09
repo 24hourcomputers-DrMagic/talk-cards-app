@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><body><script src="/talk/camera/vision_bundle.js"></script><script>
+window.run = async function(imgs){
+  const fs = {wasmLoaderPath:'/talk/camera/wasm/vision_wasm_internal.js', wasmBinaryPath:'/talk/camera/wasm/vision_wasm_internal.wasm'};
+  const pose = await Vision.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'/talk/camera/models/pose_landmarker_lite.task',delegate:'CPU'},runningMode:'IMAGE',numPoses:1});
+  const hands = await Vision.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'/talk/camera/models/hand_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numHands:2});
+  const out=[];
+  for (const src of imgs){ const im=new Image(); im.src=src; await im.decode(); const r=pose.detect(im); const h=hands.detect(im);
+    out.push({src, n:r.landmarks.length, wristL: r.landmarks[0]&&r.landmarks[0][15], wristR: r.landmarks[0]&&r.landmarks[0][16], hands:h.landmarks.length}); }
+  return out;
+}
+</script>

@@ -1,0 +1,42 @@
+[
+ {
+  "test": "file:// ZIP: app opens from the unzipped folder, 100 cards",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "file:// ZIP: tap expands and plays the MP3",
+  "pass": true,
+  "detail": "{'t': 0.748224, 'src': 'rds/audio/p-walk.mp3', 'err': None}"
+ },
+ {
+  "test": "file:// ZIP: zoom",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "file:// ZIP: help guide",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "file:// ZIP: colour mixing",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "file:// ZIP: service workers not used on file:// (app detects file protocol)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "file:// ZIP: no network requests",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "test": "file:// ZIP: no JS errors",
+  "pass": true,
+  "detail": "[]"
+ }
+]
